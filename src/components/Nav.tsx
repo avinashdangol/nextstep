@@ -1,0 +1,57 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Logo } from "./Logo";
+import { useSession } from "@/lib/useSession";
+import { supabaseConfigured } from "@/lib/supabase";
+
+const LINKS = [
+  { href: "/assessment/", label: "Assessment" },
+  { href: "/careers/", label: "Careers" },
+  { href: "/ai-era/", label: "AI Era" },
+  { href: "/masters/", label: "Master's Finder" },
+  { href: "/study-abroad/", label: "Study Abroad" },
+  { href: "/advisor/", label: "Advisor" },
+];
+
+export function Nav() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const { session, role } = useSession();
+  const active = (href: string) => path?.startsWith(href);
+  return (
+    <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
+      <nav className="container-page flex h-16 items-center justify-between" aria-label="Main">
+        <Link href="/" className="no-underline" onClick={() => setOpen(false)}><Logo /></Link>
+        <ul className="hidden items-center gap-1 lg:flex">
+          {LINKS.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} aria-current={active(l.href) ? "page" : undefined} className={`rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors ${active(l.href) ? "text-brand" : "text-navy-500 hover:text-navy"}`}>{l.label}</Link>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden items-center gap-2 lg:flex">
+          {role === "admin" && <Link href="/admin/" className="btn-ghost text-sm no-underline">Admin</Link>}
+          <Link href="/dashboard/" className="btn-ghost text-sm no-underline">Dashboard</Link>
+          {supabaseConfigured && !session && <Link href="/login/" className="btn-secondary py-2 text-sm no-underline">Sign in</Link>}
+          <Link href="/assessment/" className="btn-primary py-2 text-sm no-underline">Start assessment</Link>
+        </div>
+        <button className="btn-ghost lg:hidden" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+          <span className="sr-only">Menu</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">{open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
+        </button>
+      </nav>
+      {open && (
+        <div id="mobile-menu" className="border-t border-line bg-paper lg:hidden">
+          <ul className="container-page flex flex-col py-3">
+            {[...LINKS, { href: "/dashboard/", label: "Dashboard" }, ...(role === "admin" ? [{ href: "/admin/", label: "Admin" }] : []), ...(supabaseConfigured && !session ? [{ href: "/login/", label: "Sign in" }] : [])].map((l) => (
+              <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} className="block rounded-lg px-2 py-3 font-medium text-navy no-underline">{l.label}</Link></li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
+  );
+}

@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-navy antialiased; }
+  h1, h2, h3 { @apply tracking-tight text-navy; }
+  a { @apply underline-offset-4; }
+  :focus-visible { @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-paper; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-content px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-600; }
+  .btn-secondary { @apply btn border border-line bg-white text-navy hover:border-navy-300; }
+  .btn-ghost { @apply btn px-3 py-2 text-navy-500 hover:text-navy; }
+  .card { @apply rounded-2xl border border-line bg-white; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand; }
+  .muted { @apply text-navy-500; }
+  .chip { @apply inline-flex items-center rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-navy-700; }
+  .input { @apply w-full rounded-xl border border-line bg-white px-4 py-2.5 text-[15px] text-navy placeholder:text-navy-300 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-100; }
+  .label { @apply mb-1.5 block text-sm font-medium text-navy-700; }
+  .fade-in { animation: fadeIn 260ms ease-out both; }
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
