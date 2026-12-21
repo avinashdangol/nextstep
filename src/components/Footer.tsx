@@ -14,8 +14,12 @@ export function Footer() {
         <FooterCol title="Study" links={[["/masters/", "Master's Finder"], ["/study-abroad/", "Study abroad & immigration"], ["/advisor/", "AI career advisor"]]} />
         <FooterCol title="You" links={[["/dashboard/", "Dashboard"], ["/roadmap/", "Learning roadmap"], ["/about/", "About & data policy"]]} />
       </div>
-      <div className="container-page border-t border-line py-6 text-xs text-navy-500">
-        NEXTSTEP gives guidance, not guarantees. It never promises salaries, jobs, admission or visas. Always confirm details with official sources.
+      <div className="container-page flex flex-col gap-3 border-t border-line py-6 text-xs text-navy-500 sm:flex-row sm:items-center sm:justify-between">
+        <p>NEXTSTEP gives guidance, not guarantees. It never promises salaries, jobs, admission or visas. Always confirm details with official sources.</p>
+        <p className="shrink-0 text-sm text-navy-700">
+          Designed &amp; built by{" "}
+          <a href="https://avinashdangol.github.io" target="_blank" rel="noopener noreferrer" className="font-semibold text-navy hover:text-brand">Avinash Dangol</a>
+        </p>
       </div>
     </footer>
   );
