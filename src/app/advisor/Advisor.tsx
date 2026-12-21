@@ -6,6 +6,7 @@ import { useSession } from "@/lib/useSession";
 import { setStore, syncProfile, useStore } from "@/lib/store";
 import { careerBySlug } from "@/lib/data/careers";
 import { Notice, PageHeader } from "@/components/Notice";
+import { GuideChat } from "./GuideChat";
 
 const SUGGESTIONS = [
   "Which career suits my education?",
@@ -90,14 +91,8 @@ export function Advisor() {
   if (!supabaseConfigured) {
     return (
       <>
-        {header}
-        <div className="container-page max-w-2xl">
-          <Notice title="The advisor isn't switched on for this site yet">
-            The AI advisor runs on a secure server so that API keys are never exposed in the browser. The site owner needs to connect Supabase and deploy the advisor function (see the README). Meanwhile, your <Link href="/report/">career report</Link>, <Link href="/careers/">career profiles</Link> and <Link href="/ai-era/">Careers in the AI Era</Link> answer many common questions.
-          </Notice>
-          <h2 className="mt-10 text-lg font-semibold">Questions people often ask</h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">{SUGGESTIONS.map((s) => <li key={s} className="card px-4 py-3 text-sm text-navy-700">{s}</li>)}</ul>
-        </div>
+        <PageHeader eyebrow="Career Guide" title="Ask a career question" intro="Free answers about careers, degrees and studying abroad, from NEXTSTEP's own checked information and your assessment results. No sign-up needed." />
+        <GuideChat />
       </>
     );
   }

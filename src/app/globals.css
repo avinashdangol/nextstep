@@ -89,3 +89,34 @@ body { top: 0 !important; }
 
 /* Brand text on the dark background needs a lighter violet than brand fills. */
 .text-brand { color: #A898FF; }
+
+/* Print / "Save as PDF": a clean, light version of the page */
+.print-only { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  :root { color-scheme: light !important; }
+  html, body { background: #fff !important; }
+  body::before, body::after, header, footer, .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  * {
+    color: #16131F !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    backdrop-filter: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .card, .chip { background: #fff !important; border: 1px solid #DDD9EA !important; }
+  .card { break-inside: avoid; }
+  .muted, .text-navy-500, .text-navy-700 { color: #4A4560 !important; }
+  .bg-line { background: #ECEAF3 !important; }
+  .bar-fill { background: #6A52F5 !important; }
+  .text-brand, .text-grow, .eyebrow { color: #5A41E8 !important; }
+  a { text-decoration: none !important; }
+  .container-page { max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+  h1, h2, h3 { break-after: avoid; }
+}

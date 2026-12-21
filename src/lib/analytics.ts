@@ -18,7 +18,7 @@ export const PAGE_KEYS: [string, string][] = [
   ["/study-abroad/", "Study abroad guides"],
   ["/ai-era/", "Careers in the AI era"],
   ["/roadmap/", "Roadmap"],
-  ["/advisor/", "AI advisor"],
+  ["/advisor/", "Career Guide"],
   ["/dashboard/", "Dashboard"],
   ["/about/", "About"],
 ];
@@ -31,6 +31,12 @@ export const CLICK_KEYS: [string, string][] = [
   ["home-find-countries", "Home: Find my countries"],
   ["cta-discover", "Home (bottom): Discover My Direction"],
   ["bachelors-assessment", "Bachelor's guide: Take the assessment"],
+  ["report-pdf", "Report: Save as PDF"],
+  ["report-whatsapp", "Report: share on WhatsApp"],
+  ["report-facebook", "Report: share on Facebook"],
+  ["report-share", "Report: phone share menu"],
+  ["report-copy", "Report: copy link"],
+  ["guide-ask", "Career Guide: asked a first question"],
   ["outbound", "Links to universities and official sites"],
 ];
 

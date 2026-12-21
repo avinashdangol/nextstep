@@ -23,7 +23,7 @@ function Login() {
     return (
       <section className="container-page max-w-lg py-20">
         <h1 className="text-3xl font-bold">Accounts aren't enabled yet</h1>
-        <div className="mt-6"><Notice>Everything on NEXTSTEP works without an account: your progress is saved on this device. Accounts (for syncing across devices and using the AI advisor) switch on once the site owner connects Supabase.</Notice></div>
+        <div className="mt-6"><Notice>Everything on NEXTSTEP works without an account: your progress is saved on this device. Accounts for syncing across devices are not available yet.</Notice></div>
         <Link href="/dashboard/" className="btn-primary mt-8 no-underline">Go to my dashboard</Link>
       </section>
     );

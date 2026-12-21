@@ -11,7 +11,7 @@ export function Footer() {
           <p className="muted text-xs">Free career and education guidance. No course selling, no paid placements.</p>
         </div>
         <FooterCol title="Discover" links={[["/assessment/", "Career assessment"], ["/report/", "My report"], ["/careers/", "Career paths"], ["/ai-era/", "Careers in the AI Era"]]} />
-        <FooterCol title="Study" links={[["/where-to-study/", "Where can I study?"], ["/masters/", "Master's Finder"], ["/study-abroad/", "Visa & work guides"], ["/advisor/", "AI career advisor"]]} />
+        <FooterCol title="Study" links={[["/where-to-study/", "Where can I study?"], ["/masters/", "Master's Finder"], ["/study-abroad/", "Visa & work guides"], ["/advisor/", "Career Guide"]]} />
         <FooterCol title="You" links={[["/dashboard/", "Dashboard"], ["/roadmap/", "Learning roadmap"], ["/about/", "About & data policy"]]} />
       </div>
       <div className="container-page flex flex-col gap-3 border-t border-line py-6 text-xs text-navy-500 sm:flex-row sm:items-center sm:justify-between">

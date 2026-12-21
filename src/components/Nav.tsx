@@ -14,7 +14,7 @@ const LINKS = [
   { href: "/bachelors/", label: "Bachelor's" },
   { href: "/masters/", label: "Master's" },
   { href: "/where-to-study/", label: "Study Abroad" },
-  { href: "/advisor/", label: "Advisor" },
+  { href: "/advisor/", label: "Guide" },
 ];
 
 export function Nav() {

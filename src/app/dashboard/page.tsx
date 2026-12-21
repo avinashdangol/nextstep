@@ -100,7 +100,7 @@ export default function DashboardPage() {
           <Card title="Where can I study?" action={{ href: "/where-to-study/", label: "Open" }}><p className="muted text-sm">12 countries ranked for your budget, language and plans to stay.</p></Card>
 
           <Card title="What should I study?" action={{ href: "/bachelors/", label: "Open" }}><p className="muted text-sm">Bachelor's subjects matched to your results, and how to apply abroad.</p></Card>
-          <Card title="AI Career Advisor" action={{ href: "/advisor/", label: "Open" }}><p className="muted text-sm">Discuss your results and next steps.</p></Card>
+          <Card title="Career Guide" action={{ href: "/advisor/", label: "Open" }}><p className="muted text-sm">Ask about your results, degrees and countries.</p></Card>
           {session && <AccountCard />}
           <Card title="Data on this device">
             <p className="muted text-sm">Clear everything NEXTSTEP has stored in this browser. {session ? "Your account data is not affected." : ""}</p>
@@ -164,10 +164,10 @@ function ProfileForm() {
           })}
         </div>
       </fieldset>
-      <label className="flex items-start gap-2.5 text-sm">
+      {supabaseConfigured && <label className="flex items-start gap-2.5 text-sm">
         <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#6A52F5]" checked={Boolean(form.shareWithAdvisor)} onChange={(e) => setForm({ ...form, shareWithAdvisor: e.target.checked })} />
         Allow the AI advisor to use my profile and assessment results
-      </label>
+      </label>}
       {status && <Notice tone={status.tone}>{status.text}</Notice>}
       <button className="btn-primary">Save preferences</button>
     </form>

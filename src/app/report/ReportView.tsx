@@ -6,6 +6,8 @@ import { careerBySlug } from "@/lib/data/careers";
 import { setStore, syncRoadmap, syncSaved, useStore } from "@/lib/store";
 import type { CareerMatch } from "@/lib/types";
 import { Notice } from "@/components/Notice";
+import { ReportActions } from "./ReportActions";
+import { Logo } from "@/components/Logo";
 
 const DIFFICULTY = ["", "Gentle", "Moderate", "Challenging", "Steep", "Very steep"];
 const BAND = { strong: "Strong fit", explore: "Worth exploring", less: "Less aligned" } as const;
@@ -52,9 +54,12 @@ export function ReportView() {
   return (
     <div className="pb-10">
       <section className="container-page pb-6 pt-12 sm:pt-16">
+        <div className="print-only mb-6"><Logo /></div>
         <p className="eyebrow mb-3">Your career report</p>
         <h1 className="text-3xl font-bold sm:text-4xl">Here's where your answers point</h1>
         <p className="muted mt-3 max-w-2xl">Based on {report.answeredCount} answers, created {new Date(report.createdAt).toLocaleDateString()}. This is guidance to help you explore, not a verdict. Your interests can change, and you can retake the assessment any time.</p>
+        <ReportActions topTitles={top.slice(0, 3).map((m) => m.title)} />
+        <p className="print-only mt-2 text-sm">Find your own direction free at avinashdangol.github.io/nextstep</p>
         {lowConfidence && <div className="mt-5 max-w-2xl"><Notice title="Lower confidence">You answered "I don't know yet" {report.unsureCount} times. That's normal. Treat these results as starting points, read the career pages, and retake the assessment after exploring.</Notice></div>}
       </section>
 
@@ -116,9 +121,9 @@ export function ReportView() {
         </section>
       )}
 
-      <section className="container-page mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <section className="no-print container-page mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         <NextCard title="Which Bachelor's fits you?" body="Subjects ranked from these results, and how to apply abroad." href="/bachelors/" />
-        <NextCard title="Ask the advisor" body="Discuss your results with the AI career advisor." href="/advisor/" />
+        <NextCard title="Ask the Career Guide" body="Questions about your results, degrees or countries? Get answers instantly." href="/advisor/" />
         <NextCard title="Where can I study?" body="12 countries ranked for your budget and plans to stay." href="/where-to-study/" />
         <NextCard title="Compare Master's programmes" body="Filter programmes that fit your direction." href="/masters/" />
         <NextCard title="Retake the assessment" body="Answers changed? Run it again any time." href="/assessment/" />
@@ -154,7 +159,7 @@ function MatchCard({ m, compact, saved, onSave, onRoadmap, active }: { m: Career
           </>
         )}
       </div>
-      <div className="mt-auto flex flex-wrap gap-2 pt-6">
+      <div className="no-print mt-auto flex flex-wrap gap-2 pt-6">
         {active ? <Link href="/roadmap/" className="btn-primary py-2 text-sm no-underline">Open my roadmap</Link> : <button className="btn-primary py-2 text-sm" onClick={onRoadmap}>Choose this direction</button>}
         <button className="btn-secondary py-2 text-sm" onClick={onSave} aria-pressed={saved}>{saved ? "Saved ✓" : "Save career"}</button>
       </div>
