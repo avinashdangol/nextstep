@@ -50,7 +50,7 @@ export function WhereToStudy() {
           {prefs.preferred.length > 0 && <p className="muted text-xs">Boosting the countries in your <Link href="/dashboard/">profile</Link>: {prefs.preferred.join(", ")}.</p>}
           {subjects ? (
             <div className="rounded-xl bg-brand-50 p-4 text-sm">
-              <p className="font-medium">Your top direction: {topCareer!.title}</p>
+              <p className="font-medium">Your top direction: <Link href={`/careers/${topCareer!.slug}/`} className="text-brand no-underline hover:underline">{topCareer!.title} →</Link></p>
               <p className="muted mt-1">Master's subjects to search for: {subjects.join(", ")}.</p>
             </div>
           ) : (

@@ -46,8 +46,9 @@ export default async function CareerPage({ params }: { params: Promise<{ slug: s
             <ul className="mt-1 space-y-1">{c.ai.human.map((x) => <li key={x}>• {x}</li>)}</ul>
             <Link href="/ai-era/" className="tap mt-4 inline-block text-sm font-semibold text-brand">More in Careers in the AI Era →</Link>
           </Section>
-          <Section title="6-month learning outline">
+          <Section title="6-month learning outline" id="roadmap">
             <ol className="space-y-1.5">{c.roadmap.map((m, i) => <li key={m.title}><span className="font-medium text-navy">Month {i + 1}:</span> {m.title}</li>)}</ol>
+            <Link href={`/roadmap/?career=${c.slug}`} className="tap mt-4 inline-block text-sm font-semibold text-brand">See the week-by-week roadmap →</Link>
           </Section>
         </aside>
       </div>
@@ -56,9 +57,9 @@ export default async function CareerPage({ params }: { params: Promise<{ slug: s
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children, id }: { title: string; children: React.ReactNode; id?: string }) {
   return (
-    <section className="card p-6">
+    <section id={id} className="card scroll-mt-24 p-6">
       <h2 className="mb-3 text-lg font-semibold">{title}</h2>
       <div className="text-[15px] leading-relaxed text-navy-700">{children}</div>
     </section>

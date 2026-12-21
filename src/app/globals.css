@@ -17,6 +17,8 @@
   ::selection { background: rgba(122, 102, 255, 0.45); color: #fff; }
   h1, h2, h3 { @apply tracking-tight text-navy; }
   a { @apply underline-offset-4; }
+  a:not([class]) { color: #A898FF; text-decoration: underline; text-decoration-color: rgba(168, 152, 255, 0.4); }
+  a:not([class]):hover { text-decoration-color: currentColor; }
   :focus-visible { @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-paper; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -93,7 +95,13 @@ body { top: 0 !important; }
 /* Print / "Save as PDF": a clean, light version of the page */
 .print-only { display: none; }
 @media print {
-  @page { margin: 14mm; }
+  @page {
+    margin: 16mm 14mm 18mm;
+    @top-left { content: "NEXTSTEP Career"; font: 600 9pt Inter, Arial, sans-serif; color: #5A41E8; }
+    @top-right { content: "avinashdangol.github.io/nextstep"; font: 9pt Inter, Arial, sans-serif; color: #6B6680; }
+    @bottom-left { content: "Designed & built by Avinash Dangol"; font: 9pt Inter, Arial, sans-serif; color: #6B6680; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 9pt Inter, Arial, sans-serif; color: #6B6680; }
+  }
   :root { color-scheme: light !important; }
   html, body { background: #fff !important; }
   body::before, body::after, header, footer, .no-print { display: none !important; }

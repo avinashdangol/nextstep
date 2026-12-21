@@ -77,13 +77,23 @@ export function BachelorsGuide() {
                     </div>
                     <div>
                       <p className="label">Where it can lead</p>
-                      <ul className="space-y-1 text-sm">
+                      <ul className="space-y-1.5 text-sm">
                         {field.careerSlugs.map((s) => {
                           const c = careerBySlug(s);
-                          return c ? <li key={s}><Link href={`/careers/${s}/`}>{c.title}</Link></li> : null;
+                          return c ? (
+                            <li key={s} className="flex flex-wrap items-baseline gap-x-2">
+                              <Link href={`/careers/${s}/`} className="tap font-semibold text-brand no-underline hover:underline">{c.title} →</Link>
+                              <Link href={`/roadmap/?career=${s}`} className="tap text-xs text-grow no-underline hover:underline">6-month roadmap</Link>
+                            </li>
+                          ) : null;
                         })}
-                        {field.otherPaths.map((x) => <li key={x} className="muted">{x}</li>)}
                       </ul>
+                      {field.otherPaths.length > 0 && (
+                        <>
+                          <p className="muted mt-3 text-xs">Other common paths (general directions, no profile yet):</p>
+                          <ul className="muted mt-1 space-y-1 text-sm">{field.otherPaths.map((x) => <li key={x}>• {x}</li>)}</ul>
+                        </>
+                      )}
                     </div>
                   </div>
                   <p className="mt-4 text-sm"><span className="font-medium text-navy">School subjects: </span><span className="muted">{field.schoolSubjects}</span></p>

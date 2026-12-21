@@ -113,7 +113,7 @@ export function ReportView() {
           <ul className="mt-5 grid gap-3 md:grid-cols-3">
             {less.map((m) => (
               <li key={m.slug} className="card p-5 text-sm">
-                <Link href={`/careers/${m.slug}/`} className="font-semibold text-navy">{m.title}</Link>
+                <Link href={`/careers/${m.slug}/`} className="font-semibold text-brand no-underline hover:underline">{m.title} →</Link>
                 <p className="muted mt-1">{m.cautions[0] ?? "Your answers leaned towards other kinds of work."}</p>
               </li>
             ))}
@@ -128,6 +128,7 @@ export function ReportView() {
         <NextCard title="Compare Master's programmes" body="Filter programmes that fit your direction." href="/masters/" />
         <NextCard title="Retake the assessment" body="Answers changed? Run it again any time." href="/assessment/" />
       </section>
+      <p className="print-only container-page mt-10 border-t pt-3 text-xs">NEXTSTEP Career · Designed &amp; built by Avinash Dangol · avinashdangol.github.io/nextstep. This report is guidance, not a guarantee of admission, employment or earnings.</p>
     </div>
   );
 }

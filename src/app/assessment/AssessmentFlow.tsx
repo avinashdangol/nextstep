@@ -7,7 +7,7 @@ import { buildReport, nextQuestion, progress, replay } from "@/lib/engine";
 import { setStore, syncAssessment, useStore } from "@/lib/store";
 import type { Choice } from "@/lib/types";
 import { Notice } from "@/components/Notice";
-import { hit } from "@/lib/analytics";
+import { AGE_KEYS, hit, trackAgeGroup } from "@/lib/analytics";
 
 export function AssessmentFlow() {
   const store = useStore();
@@ -16,6 +16,7 @@ export function AssessmentFlow() {
   const [started, setStarted] = useState(false);
   const [syncError, setSyncError] = useState<string | null>(null);
   const [finishing, setFinishing] = useState(false);
+  const [age, setAge] = useState<string | null>(null);
   useEffect(() => setHydrated(true), []);
 
   const answers = store.assessment?.answers ?? {};
@@ -47,6 +48,7 @@ export function AssessmentFlow() {
   async function finish() {
     setFinishing(true);
     hit("click-assess-finish");
+    if (age) trackAgeGroup(age);
     const report = buildReport(state);
     setStore({ report, assessment: { answers, updatedAt: new Date().toISOString(), completed: true, remoteId: store.assessment?.remoteId } });
     const err = await syncAssessment();
@@ -141,6 +143,15 @@ export function AssessmentFlow() {
             {answeredIds.length} questions answered
             {Object.values(answers).filter((c) => c === "unsure").length > 0 && ", including some \"I don't know yet\" answers, which is completely fine"}.
           </p>
+          <fieldset className="mt-8">
+            <legend className="text-sm font-medium text-navy">Your age group <span className="muted font-normal">(optional)</span></legend>
+            <p className="muted mt-1 text-xs">Only counted anonymously to help us improve NEXTSTEP. It doesn't change your results.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {AGE_KEYS.map(([k, label]) => (
+                <button key={k} type="button" aria-pressed={age === k} onClick={() => setAge(age === k ? null : k)} className={`chip py-1.5 ${age === k ? "border-brand bg-brand-50 text-brand" : ""}`}>{label}</button>
+              ))}
+            </div>
+          </fieldset>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <button className="btn-primary" onClick={finish} disabled={finishing}>{finishing ? "Building your report…" : "See my career report"}</button>
             <button className="btn-secondary" onClick={back}>← Change my last answer</button>
