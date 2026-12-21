@@ -13,6 +13,7 @@ export function BachelorsGuide() {
   const ranked = useMemo(() => rankFields(report), [report]);
   const [country, setCountry] = useState("DE");
   const [group, setGroup] = useState<"all" | "tech" | "management" | "other">("all");
+  const [openField, setOpenField] = useState<Record<string, boolean>>({});
   const shown = ranked.filter((r) => group === "all" || r.field.group === group);
   const bc = BACHELOR_COUNTRIES.find((c) => c.code === country)!;
   const sc = STUDY_COUNTRIES.find((c) => c.code === country)!;
@@ -65,6 +66,10 @@ export function BachelorsGuide() {
                 <article id={field.id} className="card h-full scroll-mt-24 p-6">
                   <h3 className="text-xl font-semibold text-navy">{field.name}</h3>
                   <p className="mt-2 leading-relaxed">{field.summary}</p>
+                  <button type="button" className="btn-secondary mt-4 w-full py-2.5 text-sm md:hidden" aria-expanded={!!openField[field.id]} onClick={() => setOpenField((o) => ({ ...o, [field.id]: !o[field.id] }))}>
+                    {openField[field.id] ? "Hide details" : "What you study and where it leads"}
+                  </button>
+                  <div className={openField[field.id] ? "" : "hidden md:block"}>
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     <div>
                       <p className="label">You&rsquo;ll study</p>
@@ -83,6 +88,7 @@ export function BachelorsGuide() {
                   </div>
                   <p className="mt-4 text-sm"><span className="font-medium text-navy">School subjects: </span><span className="muted">{field.schoolSubjects}</span></p>
                   <p className="mt-2 rounded-lg bg-brand-50 p-3 text-sm"><span className="font-medium text-navy">In the AI era: </span>{field.aiNote}</p>
+                  </div>
                 </article>
               </Reveal>
             ))}

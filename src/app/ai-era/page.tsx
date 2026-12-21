@@ -17,7 +17,7 @@ export default function AiEraPage() {
           <section key={c.slug} id={c.slug} className="card scroll-mt-24 p-6 sm:p-8">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
               <h2 className="text-xl font-semibold">{c.title}</h2>
-              <Link href={`/careers/${c.slug}/`} className="text-sm font-semibold text-brand">Full profile →</Link>
+              <Link href={`/careers/${c.slug}/`} className="tap text-sm font-semibold text-brand">Full profile →</Link>
             </div>
             <p className="muted mt-2 max-w-3xl">{c.ai.change}</p>
             <div className="mt-6 grid gap-6 text-sm md:grid-cols-2 lg:grid-cols-4">

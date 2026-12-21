@@ -44,7 +44,7 @@ export default async function CareerPage({ params }: { params: Promise<{ slug: s
             <ul className="mt-1 space-y-1">{c.ai.automatable.map((x) => <li key={x}>• {x}</li>)}</ul>
             <p className="mt-3 font-medium text-navy">Stays with people</p>
             <ul className="mt-1 space-y-1">{c.ai.human.map((x) => <li key={x}>• {x}</li>)}</ul>
-            <Link href="/ai-era/" className="mt-4 inline-block text-sm font-semibold text-brand">More in Careers in the AI Era →</Link>
+            <Link href="/ai-era/" className="tap mt-4 inline-block text-sm font-semibold text-brand">More in Careers in the AI Era →</Link>
           </Section>
           <Section title="6-month learning outline">
             <ol className="space-y-1.5">{c.roadmap.map((m, i) => <li key={m.title}><span className="font-medium text-navy">Month {i + 1}:</span> {m.title}</li>)}</ol>

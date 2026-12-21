@@ -118,7 +118,7 @@ function Card({ title, action, children }: { title: string; action?: { href: str
     <section className="card card-hover fade-in p-6">
       <div className="mb-4 flex items-baseline justify-between gap-3">
         <h2 className="font-semibold">{title}</h2>
-        {action && <Link href={action.href} className="text-sm font-semibold text-brand no-underline hover:underline">{action.label} →</Link>}
+        {action && <Link href={action.href} className="tap text-sm font-semibold text-brand no-underline hover:underline">{action.label} →</Link>}
       </div>
       {children}
     </section>

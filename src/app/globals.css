@@ -81,5 +81,11 @@ iframe.skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame
 body { top: 0 !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
 
+/* Touch screens: give small links and chips a comfortable tap height (about 36px). */
+@media (pointer: coarse) {
+  .chip { min-height: 2.25rem; }
+  .tap { display: inline-block; padding-top: .5rem; padding-bottom: .5rem; }
+}
+
 /* Brand text on the dark background needs a lighter violet than brand fills. */
 .text-brand { color: #A898FF; }

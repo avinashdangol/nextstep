@@ -125,7 +125,7 @@ export function Finder() {
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                     <div>
                       <p className="text-sm text-navy-500">{p.university} · {p.city}, {countryName(p.country)}</p>
-                      <Link href={SEED_PROGRAMMES.some((s) => s.id === p.id) ? `/masters/${p.id}/` : `/masters/view/?id=${p.id}`} className="mt-1 block text-lg font-semibold text-navy no-underline hover:underline">{p.name}</Link>
+                      <Link href={SEED_PROGRAMMES.some((s) => s.id === p.id) ? `/masters/${p.id}/` : `/masters/view/?id=${p.id}`} className="mt-1 block py-1 text-lg font-semibold text-navy no-underline hover:underline">{p.name}</Link>
                     </div>
                     <SaveProgrammeButton id={p.id} small />
                   </div>

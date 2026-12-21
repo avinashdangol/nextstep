@@ -16,6 +16,9 @@ export function WhereToStudy() {
   const [prefs, setPrefs] = useState<StudyPrefs>({ citizenship: "non-eu", budget: 2, priority: "settle", englishOnly: false, preferred: [] });
   useEffect(() => setPrefs((p) => ({ ...p, preferred: profile.targetCountries ?? [] })), [profile.targetCountries]);
   const results = useMemo(() => matchCountries(prefs), [prefs]);
+  // On phones, only the top 3 countries start expanded so the page stays short.
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const isOpen = (code: string, i: number) => open[code] ?? i < 3;
   const topCareer = report ? careerBySlug(report.matches[0].slug) : undefined;
   const subjects = topCareer ? CAREER_SUBJECTS[topCareer.slug] : undefined;
   const set = <K extends keyof StudyPrefs>(k: K, v: StudyPrefs[K]) => setPrefs((p) => ({ ...p, [k]: v }));
@@ -74,9 +77,13 @@ export function WhereToStudy() {
                   </div>
                 </div>
 
+                {m.reasons.length > 0 && <div className="mt-5 text-sm"><p className="font-medium">Why it fits</p><ul className="mt-1 space-y-0.5 text-navy-700">{m.reasons.map((r) => <li key={r}>✓ {r}</li>)}</ul></div>}
+                <button type="button" className="btn-secondary mt-4 w-full py-2.5 text-sm md:hidden" aria-expanded={isOpen(m.country.code, i)} onClick={() => setOpen((o) => ({ ...o, [m.country.code]: !isOpen(m.country.code, i) }))}>
+                  {isOpen(m.country.code, i) ? "Hide details" : "Show tuition, visas and universities"}
+                </button>
+                <div className={isOpen(m.country.code, i) ? "" : "hidden md:block"}>
                 <div className="mt-5 grid gap-5 text-sm md:grid-cols-2">
                   <div className="space-y-3">
-                    {m.reasons.length > 0 && <div><p className="font-medium">Why it fits</p><ul className="mt-1 space-y-0.5 text-navy-700">{m.reasons.map((r) => <li key={r}>✓ {r}</li>)}</ul></div>}
                     {m.cautions.length > 0 && <div><p className="font-medium">Keep in mind</p><ul className="muted mt-1 space-y-0.5">{m.cautions.map((r) => <li key={r}>• {r}</li>)}</ul></div>}
                     <div><p className="font-medium">Tuition</p><p className="muted mt-1">{m.country.tuitionNote}</p></div>
                   </div>
@@ -99,10 +106,11 @@ export function WhereToStudy() {
                     ))}
                   </ul>
                   <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                    {verified.map((p) => <Link key={p.id} href={`/masters/${p.id}/`} className="font-semibold">Verified programme: {p.name.split(" – ")[0]} →</Link>)}
-                    <a href={m.country.portal.url} target="_blank" rel="noopener noreferrer">{m.country.portal.label} ↗</a>
-                    {m.country.guideCode && <Link href={`/study-abroad/${m.country.guideCode}/`}>Visa & work guide →</Link>}
+                    {verified.map((p) => <Link key={p.id} href={`/masters/${p.id}/`} className="tap font-semibold">Verified programme: {p.name.split(" – ")[0]} →</Link>)}
+                    <a href={m.country.portal.url} target="_blank" rel="noopener noreferrer" className="tap">{m.country.portal.label} ↗</a>
+                    {m.country.guideCode && <Link href={`/study-abroad/${m.country.guideCode}/`} className="tap">Visa & work guide →</Link>}
                   </div>
+                </div>
                 </div>
               </Reveal>
             );

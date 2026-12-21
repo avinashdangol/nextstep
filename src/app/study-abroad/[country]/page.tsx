@@ -48,7 +48,7 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
         </dl>
         <aside className="card h-fit p-6">
           <h2 className="font-semibold">Official sources</h2>
-          <ul className="mt-3 space-y-2 text-sm">{c.officialLinks.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label} ↗</a></li>)}</ul>
+          <ul className="mt-3 space-y-2 text-sm">{c.officialLinks.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer" className="tap">{l.label} ↗</a></li>)}</ul>
           <p className="muted mt-5 text-xs">Figures such as fees, salary thresholds and required funds change regularly, so we link to the official source rather than repeat numbers that may be out of date.</p>
         </aside>
       </div>

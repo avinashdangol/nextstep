@@ -8,7 +8,7 @@ export function Logo({ className = "" }: { className?: string }) {
       </svg>
       <span className="flex flex-col leading-none">
         <span className="font-extrabold uppercase tracking-tight text-navy">NEXTSTEP</span>
-        <span className="mt-0.5 text-[10px] font-medium lowercase tracking-[0.32em] text-[#A898FF]">career</span>
+        <span className="mt-0.5 text-[11px] font-medium lowercase tracking-[0.3em] text-[#A898FF]">career</span>
       </span>
     </span>
   );
