@@ -116,7 +116,8 @@ export function ReportView() {
         </section>
       )}
 
-      <section className="container-page mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <section className="container-page mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <NextCard title="Which Bachelor's fits you?" body="Subjects ranked from these results, and how to apply abroad." href="/bachelors/" />
         <NextCard title="Ask the advisor" body="Discuss your results with the AI career advisor." href="/advisor/" />
         <NextCard title="Where can I study?" body="12 countries ranked for your budget and plans to stay." href="/where-to-study/" />
         <NextCard title="Compare Master's programmes" body="Filter programmes that fit your direction." href="/masters/" />

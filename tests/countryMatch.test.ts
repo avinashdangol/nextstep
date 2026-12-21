@@ -38,3 +38,26 @@ test("USA is included and never ranked first for an English-only settler", () =>
   assert.notEqual(ms[0].country.code, "US");
   assert.ok(ms.find((m) => m.country.code === "US")!.cautions.some((c) => c.includes("lottery")));
 });
+
+import { BACHELOR_COUNTRIES, BACHELOR_FIELDS, rankFields } from "../src/lib/data/bachelors.ts";
+import { CAREERS } from "../src/lib/data/careers.ts";
+
+test("bachelor's guide covers every study country with https sources", () => {
+  assert.deepEqual(BACHELOR_COUNTRIES.map((c) => c.code).sort(), STUDY_COUNTRIES.map((c) => c.code).sort());
+  for (const c of BACHELOR_COUNTRIES) {
+    assert.match(c.apply.url, /^https:\/\//);
+    assert.ok(c.sources.length > 0 && c.sources.every((s) => s.url.startsWith("https://")), c.code);
+  }
+});
+
+test("bachelor's fields link only to real careers and rank by the report", () => {
+  const slugs = new Set(CAREERS.map((c) => c.slug));
+  for (const f of BACHELOR_FIELDS) for (const s of f.careerSlugs) assert.ok(slugs.has(s), `${f.id}: ${s}`);
+  const report = {
+    createdAt: "", strengths: [], gaps: [], prefs: {} as never, answeredCount: 20, unsureCount: 0,
+    topDimensions: [{ dim: "security" as const, label: "Security mindset", score: 9 }, { dim: "infrastructure" as const, label: "Systems & infrastructure", score: 8 }],
+    matches: [{ slug: "cybersecurity-analyst", title: "Cybersecurity Analyst", fit: 90, band: "strong" as const, reasons: [], cautions: [] }],
+  };
+  assert.equal(rankFields(report)[0].field.id, "cybersecurity");
+  assert.equal(rankFields(null).length, BACHELOR_FIELDS.length);
+});

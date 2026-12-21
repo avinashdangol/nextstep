@@ -98,6 +98,8 @@ export default function DashboardPage() {
         <div className="lg:col-span-2"><ProfileForm /></div>
         <div className="space-y-6">
           <Card title="Where can I study?" action={{ href: "/where-to-study/", label: "Open" }}><p className="muted text-sm">12 countries ranked for your budget, language and plans to stay.</p></Card>
+
+          <Card title="What should I study?" action={{ href: "/bachelors/", label: "Open" }}><p className="muted text-sm">Bachelor's subjects matched to your results, and how to apply abroad.</p></Card>
           <Card title="AI Career Advisor" action={{ href: "/advisor/", label: "Open" }}><p className="muted text-sm">Discuss your results and next steps.</p></Card>
           {session && <AccountCard />}
           <Card title="Data on this device">

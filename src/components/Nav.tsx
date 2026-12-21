@@ -11,7 +11,8 @@ const LINKS = [
   { href: "/assessment/", label: "Assessment" },
   { href: "/careers/", label: "Careers" },
   { href: "/ai-era/", label: "AI Era" },
-  { href: "/masters/", label: "Master's Finder" },
+  { href: "/bachelors/", label: "Bachelor's" },
+  { href: "/masters/", label: "Master's" },
   { href: "/where-to-study/", label: "Study Abroad" },
   { href: "/advisor/", label: "Advisor" },
 ];

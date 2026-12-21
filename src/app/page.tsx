@@ -8,6 +8,7 @@ import { CountUp } from "@/components/CountUp";
 import { HeroDemo } from "@/components/HeroDemo";
 
 const CHALLENGES = [
+  { title: "I'm finishing school and don't know what to study.", body: "See which Bachelor's subjects fit your interests, the careers they lead to, and how to apply in 12 countries.", href: "/bachelors/", cta: "Open the Bachelor's guide" },
   { title: "I don't know what career suits me.", body: "A conversational assessment maps your interests, strengths and priorities to realistic technology and business careers.", href: "/assessment/", cta: "Take the assessment" },
   { title: "I keep switching between skills.", body: "Pick one direction and follow a month-by-month roadmap with weekly tasks, so progress builds instead of resetting.", href: "/roadmap/", cta: "See how roadmaps work" },
   { title: "I don't know which Master's to choose.", body: "Compare programmes by country, language, tuition and requirements, using details checked against official university pages.", href: "/masters/", cta: "Open the Master's Finder" },
@@ -70,7 +71,7 @@ export default function Home() {
           <h2 id="challenges" className="max-w-2xl text-2xl font-bold sm:text-3xl">Which of these sounds like you?</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
             {CHALLENGES.map((c, i) => (
-              <Reveal key={c.title} delay={i * 80}>
+              <Reveal key={c.title} delay={i * 80} className={i === CHALLENGES.length - 1 && CHALLENGES.length % 2 === 1 ? "sm:col-span-2" : ""}>
               <Link href={c.href} className="card card-hover group block h-full p-7 no-underline hover:border-brand/40">
                 <span className="text-sm font-semibold text-navy-300">0{i + 1}</span>
                 <h3 className="mt-3 text-lg font-semibold">{c.title}</h3>

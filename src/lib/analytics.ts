@@ -12,6 +12,7 @@ export const PAGE_KEYS: [string, string][] = [
   ["/assessment/", "Assessment"],
   ["/report/", "Report"],
   ["/where-to-study/", "Where can I study"],
+  ["/bachelors/", "Bachelor's guide"],
   ["/careers/", "Careers"],
   ["/masters/", "Master's finder"],
   ["/study-abroad/", "Study abroad guides"],
@@ -29,6 +30,7 @@ export const CLICK_KEYS: [string, string][] = [
   ["hero-careers", "Home: Explore Career Paths"],
   ["home-find-countries", "Home: Find my countries"],
   ["cta-discover", "Home (bottom): Discover My Direction"],
+  ["bachelors-assessment", "Bachelor's guide: Take the assessment"],
   ["outbound", "Links to universities and official sites"],
 ];
 
