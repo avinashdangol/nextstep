@@ -5,11 +5,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#FAF8F4",
-        navy: { DEFAULT: "#0F1B33", 700: "#1E2B47", 500: "#4A5570", 300: "#8D94A6" },
-        brand: { DEFAULT: "#2457D6", 600: "#1D47B3", 50: "#EEF3FE", 100: "#DCE6FC" },
-        grow: { DEFAULT: "#1F8A5B", 50: "#EAF6F0" },
-        line: "#E7E3DA",
+        // Dark theme. "navy" is the text scale (light on dark), "surface" the card fill.
+        paper: "#07060D",
+        surface: "#0F0D1A",
+        ink: "#0B0A14",
+        navy: { DEFAULT: "#F3F1FF", 700: "#D7D3EE", 500: "#A39FC0", 300: "#6E6A8A" },
+        brand: { DEFAULT: "#6A52F5", 600: "#5A41E8", 50: "rgba(122,102,255,0.12)", 100: "rgba(122,102,255,0.28)" },
+        grow: { DEFAULT: "#3DD598", 50: "rgba(61,213,152,0.12)" },
+        line: "rgba(255,255,255,0.09)",
       },
       fontFamily: { sans: ["var(--font-sans)", "system-ui", "sans-serif"] },
       borderRadius: { xl: "14px", "2xl": "20px" },

@@ -66,7 +66,7 @@ function Unlock({ onDone }: { onDone: () => void }) {
       <form onSubmit={submit} className="mt-6 space-y-3">
         <label className="label" htmlFor="stats-pw">Password</label>
         <input id="stats-pw" type="password" autoComplete="current-password" className="input" value={pw} onChange={(e) => { setPw(e.target.value); setError(false); }} />
-        {error && <p className="text-sm text-red-700">That password isn&rsquo;t right.</p>}
+        {error && <p className="text-sm text-red-400">That password isn&rsquo;t right.</p>}
         <button className="btn-primary" type="submit">Open stats</button>
       </form>
     </section>
@@ -143,7 +143,7 @@ function Stats({ onLock }: { onLock: () => void }) {
             <li>Visits from localhost are never counted.</li>
           </ul>
           <label className="flex items-center gap-2 pt-2 text-navy">
-            <input type="checkbox" className="h-4 w-4 accent-[#2457D6]" checked={optOut} onChange={(e) => { setOptedOut(e.target.checked); setOpt(e.target.checked); }} />
+            <input type="checkbox" className="h-4 w-4 accent-[#6A52F5]" checked={optOut} onChange={(e) => { setOptedOut(e.target.checked); setOpt(e.target.checked); }} />
             Don&rsquo;t count my own visits on this device
           </label>
         </section>

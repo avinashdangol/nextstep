@@ -165,7 +165,7 @@ function ProfileForm() {
         </div>
       </fieldset>
       <label className="flex items-start gap-2.5 text-sm">
-        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#2457D6]" checked={Boolean(form.shareWithAdvisor)} onChange={(e) => setForm({ ...form, shareWithAdvisor: e.target.checked })} />
+        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#6A52F5]" checked={Boolean(form.shareWithAdvisor)} onChange={(e) => setForm({ ...form, shareWithAdvisor: e.target.checked })} />
         Allow the AI advisor to use my profile and assessment results
       </label>
       {status && <Notice tone={status.tone}>{status.text}</Notice>}
@@ -195,7 +195,7 @@ function ClearButton() {
   const [armed, setArmed] = useState(false);
   return armed ? (
     <div className="mt-3 flex gap-2">
-      <button className="btn-secondary border-red-200 py-2 text-sm text-red-700" onClick={() => { clearStore(); setArmed(false); }}>Yes, clear it</button>
+      <button className="btn-secondary border-red-400/40 py-2 text-sm text-red-400" onClick={() => { clearStore(); setArmed(false); }}>Yes, clear it</button>
       <button className="btn-ghost py-2 text-sm" onClick={() => setArmed(false)}>Cancel</button>
     </div>
   ) : (

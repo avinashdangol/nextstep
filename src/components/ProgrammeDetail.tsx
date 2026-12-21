@@ -44,7 +44,7 @@ export function ProgrammeDetail({ p }: { p: Programme }) {
             <ul className="mt-3 space-y-2">{p.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>)}</ul>
             <p className="muted mt-4">Last checked: {p.lastChecked}</p>
           </div>
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+          <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-5 text-sm text-amber-100">
             Programme details, fees and deadlines change every year. Always confirm on the university's official website before applying. NEXTSTEP does not process applications and cannot guarantee admission.
           </div>
         </aside>

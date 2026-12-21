@@ -30,8 +30,8 @@ export function Nav() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className={`sticky top-0 z-40 border-b bg-paper/85 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${scrolled ? "border-line shadow-[0_8px_30px_-20px_rgba(15,27,51,0.35)]" : "border-transparent"}`}>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
+    <header className={`sticky top-0 z-40 border-b bg-paper/85 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${scrolled ? "border-line shadow-[0_8px_30px_-20px_rgba(0,0,0,0.6)]" : "border-transparent"}`}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">Skip to content</a>
       <nav className="container-page flex h-16 items-center justify-between" aria-label="Main">
         <Link href="/" className="no-underline" onClick={() => setOpen(false)}><Logo /></Link>
         <ul className="ml-6 hidden items-center gap-0.5 xl:flex">

@@ -41,7 +41,7 @@ export function WhereToStudy() {
             <Seg value={prefs.priority} onChange={(v) => set("priority", v)} options={[["settle", "Staying after study"], ["cost", "Low cost"], ["english", "English life"]]} />
           </Field>
           <label className="flex items-start gap-2.5 text-sm">
-            <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#2457D6]" checked={prefs.englishOnly} onChange={(e) => set("englishOnly", e.target.checked)} />
+            <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#6A52F5]" checked={prefs.englishOnly} onChange={(e) => set("englishOnly", e.target.checked)} />
             I'd rather not learn a new language for work
           </label>
           {prefs.preferred.length > 0 && <p className="muted text-xs">Boosting the countries in your <Link href="/dashboard/">profile</Link>: {prefs.preferred.join(", ")}.</p>}
@@ -62,7 +62,7 @@ export function WhereToStudy() {
               <Reveal as="li" key={m.country.code} delay={Math.min(i, 4) * 60} className="card card-hover p-6 sm:p-7">
                 <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                   <div className="flex items-center gap-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white">{i + 1}</span>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">{i + 1}</span>
                     <div>
                       <h2 className="text-xl font-semibold">{m.country.name}</h2>
                       <p className="muted text-sm">Tuition for you: {TIER[m.tier]}</p>
@@ -122,7 +122,7 @@ function Seg<T extends string>({ value, onChange, options }: { value: T; onChang
   return (
     <div className="flex flex-wrap gap-1.5" role="radiogroup">
       {options.map(([v, l]) => (
-        <button key={v} type="button" role="radio" aria-checked={value === v} onClick={() => onChange(v)} className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${value === v ? "border-brand bg-brand text-white" : "border-line bg-white text-navy-700 hover:border-navy-300"}`}>{l}</button>
+        <button key={v} type="button" role="radio" aria-checked={value === v} onClick={() => onChange(v)} className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${value === v ? "border-brand bg-brand text-white" : "border-line bg-white/[0.04] text-navy-700 hover:border-navy-300"}`}>{l}</button>
       ))}
     </div>
   );

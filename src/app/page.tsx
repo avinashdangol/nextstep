@@ -6,6 +6,7 @@ import { STUDY_COUNTRIES } from "@/lib/data/studyOptions";
 import { Reveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
 import { HeroDemo } from "@/components/HeroDemo";
+import { HeroTiles } from "@/components/HeroTiles";
 
 const CHALLENGES = [
   { title: "I'm finishing school and don't know what to study.", body: "See which Bachelor's subjects fit your interests, the careers they lead to, and how to apply in 12 countries.", href: "/bachelors/", cta: "Open the Bachelor's guide" },
@@ -30,10 +31,11 @@ export default function Home() {
       <section className="relative overflow-hidden">
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="hero-glow pointer-events-none absolute -top-40 right-[-10%] h-[36rem] w-[36rem] rounded-full" aria-hidden="true" />
+      <HeroTiles />
       <div className="container-page relative grid items-center gap-12 pb-20 pt-14 sm:pt-24 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="stagger">
           <p className="eyebrow mb-5">Free career & education guidance</p>
-          <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-6xl">Feeling Lost About Your Future?</h1>
+          <h1 className="text-gradient text-4xl font-extrabold leading-[1.05] sm:text-6xl">Feeling Lost About Your Future?</h1>
           <p className="muted mt-6 max-w-xl text-lg leading-relaxed">
             Discover what suits you, find the right degree, explore global opportunities and create a career plan that actually makes sense.
           </p>
@@ -48,7 +50,7 @@ export default function Home() {
       </section>
 
       {/* Real numbers, not marketing claims */}
-      <section className="border-y border-line bg-white" aria-label="What's inside">
+      <section className="border-y border-line bg-white/[0.02]" aria-label="What's inside">
         <dl className="container-page grid grid-cols-2 gap-6 py-10 text-center md:grid-cols-4">
           {[
             [QUESTIONS.length, "adaptive questions"],
@@ -66,7 +68,7 @@ export default function Home() {
       </section>
 
       {/* Challenges */}
-      <section className="bg-white" aria-labelledby="challenges">
+      <section aria-labelledby="challenges">
         <div className="container-page py-20">
           <h2 id="challenges" className="max-w-2xl text-2xl font-bold sm:text-3xl">Which of these sounds like you?</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -91,7 +93,7 @@ export default function Home() {
         <ol className="mt-12 grid gap-6 md:grid-cols-5">
           {STEPS.map(([title, body], i) => (
             <Reveal as="li" key={title} delay={i * 90} className="relative">
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-navy text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(15,27,51,0.6)]">{i + 1}</div>
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white shadow-[0_8px_24px_-8px_rgba(106,82,245,0.8)]">{i + 1}</div>
               <h3 className="font-semibold">{title}</h3>
               <p className="muted mt-1.5 text-sm leading-relaxed">{body}</p>
             </Reveal>
@@ -100,7 +102,7 @@ export default function Home() {
       </section>
 
       {/* Careers preview */}
-      <section className="border-t border-line bg-white" aria-labelledby="careers">
+      <section className="border-t border-line bg-white/[0.02]" aria-labelledby="careers">
         <div className="container-page py-20">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -146,14 +148,14 @@ export default function Home() {
       </section>
 
       <section className="container-page">
-        <Reveal className="relative overflow-hidden rounded-2xl bg-navy p-8 text-white sm:p-12">
+        <Reveal className="relative overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(135deg,#2B1C7A_0%,#16113A_55%,#0E0B22_100%)] p-8 text-white sm:p-12">
           <div className="hero-glow pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full opacity-60" aria-hidden="true" />
           <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-2xl font-bold text-white sm:text-3xl">Ready to find your direction?</h2>
               <p className="mt-2 text-white/70">Start with the assessment. You can pause and come back any time.</p>
             </div>
-            <Link href="/assessment/" data-track="cta-discover" className="btn bg-white text-navy no-underline hover:bg-brand-50">Discover My Direction</Link>
+            <Link href="/assessment/" data-track="cta-discover" className="btn bg-white text-ink no-underline hover:bg-white/90">Discover My Direction</Link>
           </div>
         </Reveal>
       </section>

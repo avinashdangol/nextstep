@@ -156,7 +156,7 @@ function OptionButton({ label, onClick, primary, k }: { label: string; onClick: 
   return (
     <button
       onClick={onClick}
-      className={`group flex w-full items-center gap-3 rounded-xl border bg-white text-left transition-colors hover:border-brand hover:bg-brand-50 ${primary ? "border-line px-5 py-4 text-[16px] font-medium" : "border-line px-4 py-3 text-sm text-navy-700"}`}
+      className={`group flex w-full items-center gap-3 rounded-xl border bg-surface text-left transition-colors hover:border-brand hover:bg-brand-50 ${primary ? "border-line px-5 py-4 text-[16px] font-medium" : "border-line px-4 py-3 text-sm text-navy-700"}`}
     >
       <kbd className="hidden h-6 w-6 shrink-0 items-center justify-center rounded-md border border-line text-xs text-navy-300 group-hover:border-brand group-hover:text-brand sm:flex">{k}</kbd>
       <span>{label}</span>

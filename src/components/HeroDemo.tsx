@@ -19,7 +19,7 @@ export function HeroDemo() {
   }, [step]);
   const d = DEMO[step];
   return (
-    <div className="card relative p-6 shadow-[0_30px_80px_-40px_rgba(15,27,51,0.45)] sm:p-8" aria-hidden="true">
+    <div className="card relative p-6 shadow-[0_30px_80px_-40px_rgba(106,82,245,0.45)] sm:p-8" aria-hidden="true">
       <div className="mb-4 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-navy-300">
         <span>Question {step + 3} of about 20</span>
         <span className="flex gap-1">{[0, 1, 2].map((i) => <span key={i} className="typing-dot h-1.5 w-1.5 rounded-full bg-brand" style={{ animationDelay: `${i * 180}ms` }} />)}</span>

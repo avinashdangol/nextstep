@@ -123,7 +123,7 @@ export function RoadmapView() {
                     return (
                       <li key={k}>
                         <label className="flex cursor-pointer items-start gap-3 rounded-lg px-2 py-1.5 hover:bg-paper">
-                          <input type="checkbox" className="mt-1 h-4 w-4 accent-[#1F8A5B]" checked={Boolean(roadmap.done[k])} onChange={() => toggle(k)} />
+                          <input type="checkbox" className="mt-1 h-4 w-4 accent-[#3DD598]" checked={Boolean(roadmap.done[k])} onChange={() => toggle(k)} />
                           <span className={roadmap.done[k] ? "text-navy-300 line-through" : ""}><span className="font-medium">Week {wi + 1}:</span> {w}</span>
                         </label>
                       </li>

@@ -147,7 +147,7 @@ export function Advisor() {
         <aside className="space-y-4">
           <div className="card p-5 text-sm">
             <label className="flex cursor-pointer items-start gap-2.5">
-              <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#2457D6]" checked={share} onChange={(e) => { setStore((s) => ({ profile: { ...s.profile, shareWithAdvisor: e.target.checked } })); syncProfile(); }} />
+              <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#6A52F5]" checked={share} onChange={(e) => { setStore((s) => ({ profile: { ...s.profile, shareWithAdvisor: e.target.checked } })); syncProfile(); }} />
               <span><span className="font-medium">Share my results with the advisor</span><span className="muted mt-1 block">Sends your assessment summary and education details with each question. Off by default.</span></span>
             </label>
             {share && !report && <p className="muted mt-3">You haven't completed the assessment yet, so only your profile details are shared.</p>}

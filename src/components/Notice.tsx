@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export function Notice({ tone = "info", title, children }: { tone?: "info" | "warn" | "ok"; title?: string; children: ReactNode }) {
   const styles = {
     info: "border-brand-100 bg-brand-50 text-navy-700",
-    warn: "border-amber-200 bg-amber-50 text-amber-900",
+    warn: "border-amber-400/30 bg-amber-400/10 text-amber-100",
     ok: "border-grow/20 bg-grow-50 text-navy-700",
   }[tone];
   return (

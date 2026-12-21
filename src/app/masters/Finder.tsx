@@ -165,7 +165,7 @@ function Select({ label, value, onChange, options }: { label: string; value: str
 function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
     <label className="flex cursor-pointer items-start gap-2.5 text-sm text-navy-700">
-      <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#2457D6]" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#6A52F5]" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       {label}
     </label>
   );

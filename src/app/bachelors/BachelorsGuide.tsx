@@ -89,7 +89,7 @@ export function BachelorsGuide() {
             {BACHELOR_COUNTRIES.map((c) => {
               const name = STUDY_COUNTRIES.find((s) => s.code === c.code)!.name;
               return (
-                <button key={c.code} type="button" role="tab" aria-selected={country === c.code} onClick={() => setCountry(c.code)} className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${country === c.code ? "border-brand bg-brand text-white" : "border-line bg-white text-navy-700 hover:border-navy-300"}`}>{name}</button>
+                <button key={c.code} type="button" role="tab" aria-selected={country === c.code} onClick={() => setCountry(c.code)} className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${country === c.code ? "border-brand bg-brand text-white" : "border-line bg-white/[0.04] text-navy-700 hover:border-navy-300"}`}>{name}</button>
               );
             })}
           </div>

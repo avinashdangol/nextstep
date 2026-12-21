@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "NEXTSTEP – Find Your Direction. Build Your Future.", description: DESCRIPTION, images: [OG_IMAGE.url] },
 };
 
-export const viewport: Viewport = { themeColor: "#FAF8F4", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#07060D", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

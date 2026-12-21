@@ -24,7 +24,7 @@ export default function AdminPage() {
       <p className="eyebrow mb-3">Administration</p>
       <h1 className="text-3xl font-bold">Admin dashboard</h1>
       <div className="mt-6 flex flex-wrap gap-2 border-b border-line pb-3" role="tablist">
-        {tabs.map(([t, l]) => <button key={t} role="tab" aria-selected={tab === t} className={`rounded-lg px-3 py-2 text-sm font-medium ${tab === t ? "bg-navy text-white" : "text-navy-500 hover:text-navy"}`} onClick={() => setTab(t)}>{l}</button>)}
+        {tabs.map(([t, l]) => <button key={t} role="tab" aria-selected={tab === t} className={`rounded-lg px-3 py-2 text-sm font-medium ${tab === t ? "bg-brand text-white" : "text-navy-500 hover:text-navy"}`} onClick={() => setTab(t)}>{l}</button>)}
       </div>
       <div className="mt-8">
         {tab === "overview" && <Overview />}
@@ -206,8 +206,8 @@ function Programmes() {
 function DeleteButton({ onConfirm }: { onConfirm: () => void }) {
   const [armed, setArmed] = useState(false);
   return armed ? (
-    <span className="flex gap-2"><button type="button" className="btn-secondary text-red-700" onClick={onConfirm}>Confirm delete</button><button type="button" className="btn-ghost" onClick={() => setArmed(false)}>Keep</button></span>
-  ) : <button type="button" className="btn-ghost text-red-700" onClick={() => setArmed(true)}>Delete</button>;
+    <span className="flex gap-2"><button type="button" className="btn-secondary text-red-400" onClick={onConfirm}>Confirm delete</button><button type="button" className="btn-ghost" onClick={() => setArmed(false)}>Keep</button></span>
+  ) : <button type="button" className="btn-ghost text-red-400" onClick={() => setArmed(true)}>Delete</button>;
 }
 
 // ------------------------------------------------------------------ universities
