@@ -35,7 +35,7 @@ export default function Home() {
       <div className="container-page relative grid items-center gap-12 pb-20 pt-14 sm:pt-24 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="stagger">
           <p className="eyebrow mb-5">Free career & education guidance</p>
-          <h1 className="text-gradient text-4xl font-extrabold leading-[1.05] sm:text-6xl">Feeling Lost About Your Future?</h1>
+          <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-6xl"><span className="text-gradient">Feeling Lost About</span> <span className="text-logo">Your Future?</span></h1>
           <p className="muted mt-6 max-w-xl text-lg leading-relaxed">
             Discover what suits you, find the right degree, explore global opportunities and create a career plan that actually makes sense.
           </p>

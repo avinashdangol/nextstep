@@ -65,7 +65,7 @@ export default function DashboardPage() {
             <>
               <p className="font-medium">{career.title}</p>
               <p className="muted mt-1 text-sm">{doneTasks} of {totalTasks} weekly tasks done</p>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-grow" style={{ width: `${(doneTasks / totalTasks) * 100}%` }} /></div>
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-grow bg-logo" style={{ width: `${(doneTasks / totalTasks) * 100}%` }} /></div>
             </>
           ) : <Empty>Pick one direction and get a 6-month plan.</Empty>}
         </Card>

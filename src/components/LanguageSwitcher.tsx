@@ -68,7 +68,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
     <div className="notranslate flex items-center gap-1.5" translate="no">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="text-navy-500" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
       <label htmlFor={compact ? "lang-m" : "lang"} className="sr-only">Language</label>
-      <select id={compact ? "lang-m" : "lang"} value={lang} onChange={(e) => change(e.target.value)} className="w-[6.75rem] truncate cursor-pointer rounded-lg border border-transparent bg-transparent py-1.5 pr-1 text-sm font-medium text-navy-700 hover:border-line focus:border-brand">
+      <select id={compact ? "lang-m" : "lang"} value={lang} onChange={(e) => change(e.target.value)} className="max-w-[8.5rem] cursor-pointer appearance-none truncate rounded-lg border border-transparent bg-transparent bg-[length:12px] bg-[right_0.35rem_center] bg-no-repeat py-1.5 pl-1.5 pr-6 text-sm font-medium text-navy-700 [field-sizing:content] hover:border-line hover:text-navy focus:border-brand" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23A39FC0' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E\")" }}>
         <optgroup label="Original">
           <option value="en">English</option>
         </optgroup>

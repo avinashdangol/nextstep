@@ -113,7 +113,7 @@ export function AssessmentFlow() {
           <span className="muted" aria-live="polite">{pct}% complete</span>
         </div>
         <div className="h-1.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Assessment progress">
-          <div className="h-full rounded-full bg-grow transition-all duration-500" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-grow bg-logo transition-all duration-500" style={{ width: `${pct}%` }} />
         </div>
       </div>
 

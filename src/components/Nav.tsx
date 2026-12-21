@@ -37,7 +37,7 @@ export function Nav() {
         <ul className="ml-6 hidden items-center gap-0.5 xl:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} aria-current={active(l.href) ? "page" : undefined} className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors ${active(l.href) ? "text-brand" : "text-navy-500 hover:text-navy"}`}>{l.label}</Link>
+              <Link href={l.href} aria-current={active(l.href) ? "page" : undefined} className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors ${active(l.href) ? "nav-active text-navy" : "text-navy-500 hover:text-navy"}`}>{l.label}</Link>
             </li>
           ))}
         </ul>

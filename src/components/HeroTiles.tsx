@@ -9,9 +9,9 @@ const ICONS: Record<string, React.ReactNode> = {
 };
 
 const TILES = [
-  { icon: "compass", cls: "left-[26%] top-[3%] h-14 w-14", delay: "0s", dur: "7s" },
-  { icon: "cap", cls: "left-[44%] top-[7%] h-14 w-14", delay: "-2s", dur: "8s" },
-  { icon: "globe", cls: "right-[3%] top-[10%] h-20 w-20", delay: "-4s", dur: "9s" },
+  { icon: "compass", cls: "left-[26%] top-[9%] h-14 w-14", delay: "0s", dur: "7s" },
+  { icon: "cap", cls: "left-[44%] top-[12%] h-14 w-14", delay: "-2s", dur: "8s" },
+  { icon: "globe", cls: "right-[3%] top-[14%] h-20 w-20", delay: "-4s", dur: "9s" },
   { icon: "briefcase", cls: "left-[53%] bottom-[4%] h-16 w-16", delay: "-1s", dur: "7.5s" },
   { icon: "chart", cls: "right-[6%] bottom-[6%] h-14 w-14", delay: "-3s", dur: "8.5s" },
   { icon: "spark", cls: "left-[36%] bottom-[2%] h-11 w-11", delay: "-5s", dur: "6.5s" },

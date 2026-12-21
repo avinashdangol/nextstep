@@ -31,7 +31,7 @@ export function HeroDemo() {
         ))}
         <div className="flex gap-2 pt-1">{["Both", "Neither", "I don't know yet"].map((l) => <span key={l} className="chip">{l}</span>)}</div>
       </div>
-      <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-grow transition-all duration-700" style={{ width: `${20 + step * 12 + (pick !== null ? 6 : 0)}%` }} /></div>
+      <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-grow bg-logo transition-all duration-700" style={{ width: `${20 + step * 12 + (pick !== null ? 6 : 0)}%` }} /></div>
     </div>
   );
 }

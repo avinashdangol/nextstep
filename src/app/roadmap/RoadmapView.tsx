@@ -92,7 +92,7 @@ export function RoadmapView() {
         <h1 className="text-3xl font-bold sm:text-4xl">{career.title}</h1>
         <p className="muted mt-2">Started {new Date(roadmap.startedAt).toLocaleDateString()} · {doneCount} of {keys.length} weekly tasks complete</p>
         <div className="mt-5 h-2 max-w-xl overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Roadmap progress">
-          <div className="h-full rounded-full bg-grow transition-all" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-grow bg-logo transition-all" style={{ width: `${pct}%` }} />
         </div>
         <div className="mt-5 max-w-2xl">
           {pct === 100 ? (
