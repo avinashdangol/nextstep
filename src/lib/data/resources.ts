@@ -44,4 +44,12 @@ export const R = {
   pmi: { label: "Project Management Institute", url: "https://www.pmi.org" },
   edx: { label: "edX (free to audit)", url: "https://www.edx.org" },
   excel: { label: "Microsoft Excel help and training", url: "https://support.microsoft.com/en-us/excel" },
+  istqb: { label: "ISTQB Foundation syllabus (free download)", url: "https://www.istqb.org" },
+  playwright: { label: "Playwright docs", url: "https://playwright.dev/docs/intro" },
+  selenium: { label: "Selenium documentation", url: "https://www.selenium.dev/documentation/" },
+  k6: { label: "Grafana k6 load testing docs", url: "https://grafana.com/docs/k6/latest/" },
+  netacad: { label: "Cisco Networking Academy", url: "https://www.netacad.com" },
+  messer: { label: "Professor Messer free IT and network videos", url: "https://www.professormesser.com" },
+  nngroup: { label: "Nielsen Norman Group UX articles", url: "https://www.nngroup.com/articles/" },
+  atlassianAgile: { label: "Atlassian Agile Coach", url: "https://www.atlassian.com/agile" },
 };

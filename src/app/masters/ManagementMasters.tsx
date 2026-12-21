@@ -3,8 +3,8 @@ import { STUDY_COUNTRIES } from "@/lib/data/studyOptions";
 import { careerBySlug } from "@/lib/data/careers";
 
 const TYPES: { name: string; who: string; careers: string[] }[] = [
-  { name: "Master in Management (MiM / MSc Management)", who: "For recent graduates, often from any subject, with little or no work experience.", careers: ["product-owner", "it-project-manager", "supply-chain-analyst"] },
-  { name: "MBA (Master of Business Administration)", who: "For people who already have work experience. Most MBA programmes ask for several years of it, and fees are usually high. Check each programme.", careers: ["it-project-manager", "technology-consultant"] },
+  { name: "Master in Management (MiM / MSc Management)", who: "For recent graduates, often from any subject, with little or no work experience.", careers: ["product-owner", "it-project-manager", "supply-chain-analyst", "operations-manager", "product-manager"] },
+  { name: "MBA (Master of Business Administration)", who: "For people who already have work experience. Most MBA programmes ask for several years of it, and fees are usually high. Check each programme.", careers: ["it-project-manager", "technology-consultant", "engineering-manager", "product-manager", "operations-manager"] },
   { name: "MSc Finance or Accounting", who: "For students with strong maths or a business, economics or accounting background.", careers: ["financial-analyst", "accountant"] },
   { name: "MSc Marketing", who: "For students interested in customers, brands and digital channels.", careers: ["digital-marketing-specialist"] },
   { name: "MSc Human Resource Management", who: "For students interested in people, organisations and employment.", careers: ["hr-specialist"] },

@@ -15,23 +15,34 @@ const DIFFICULTY = ["", "gentle", "moderate", "challenging", "steep", "very stee
 const CAREER_ALIASES: Record<string, string[]> = {
   "cloud-engineer": ["cloud", "aws", "azure"],
   "devops-engineer": ["devops", "sre", "kubernetes"],
-  "cybersecurity-analyst": ["cybersecurity", "cyber security", "security", "hacking", "soc"],
-  "software-developer": ["software", "developer", "programmer", "programming", "web developer", "coding job"],
+  "cybersecurity-analyst": ["cybersecurity", "cyber security", "hacking", "soc", "security analyst"],
+  "software-developer": ["software developer", "software engineer", "developer", "programmer", "programming", "web developer", "coding job"],
   "ai-engineer": ["ai engineer", "machine learning", "ml engineer", "artificial intelligence"],
   "data-analyst": ["data analyst", "data analysis", "analytics"],
   "data-engineer": ["data engineer", "data engineering"],
   "it-business-analyst": ["business analyst", "business analysis"],
   "systems-analyst": ["systems analyst", "information systems"],
   "it-project-manager": ["project manager", "project management"],
-  "product-owner": ["product owner", "product manager", "product management"],
+  "product-owner": ["product owner", "scrum"],
+  "product-manager": ["product manager", "product management"],
   "technology-consultant": ["consultant", "consulting"],
-  "solutions-architect": ["architect"],
+  "solutions-architect": ["architect", "solutions architect", "cloud architect"],
   "digital-marketing-specialist": ["marketing", "digital marketing", "seo", "social media"],
   "financial-analyst": ["finance", "financial analyst", "investment", "banking"],
   "accountant": ["accountant", "accounting", "acca", "audit"],
   "hr-specialist": ["hr", "human resources", "recruit"],
   "supply-chain-analyst": ["supply chain", "logistics", "procurement"],
   "hospitality-manager": ["hospitality", "hotel", "tourism"],
+  "qa-tester": ["qa", "quality assurance", "software testing", "tester", "manual testing", "testing"],
+  "test-automation-engineer": ["automation testing", "test automation", "sdet", "selenium", "playwright", "performance testing"],
+  "qa-manager": ["qa lead", "qa manager", "test manager", "test lead"],
+  "it-support-specialist": ["it support", "help desk", "helpdesk", "technical support"],
+  "network-engineer": ["network", "networking", "ccna"],
+  "ux-ui-designer": ["ux", "ui", "designer", "user experience", "figma"],
+  "database-administrator": ["dba", "database"],
+  "engineering-manager": ["engineering manager", "it manager", "tech lead", "cto"],
+  "security-manager": ["security manager", "ciso", "information security manager"],
+  "operations-manager": ["operations manager", "operations"],
 };
 
 const COUNTRY_ALIASES: Record<string, string[]> = {
@@ -85,6 +96,12 @@ export function answer(raw: string, report: Report | null): GuideAnswer {
   // 2. Python or Java and other first-language questions
   if (/python|java\b|javascript|which (programming )?language|learn to code|learn coding/.test(q)) {
     return { text: "There's no single right first language, so pick by the career you're aiming for:\n• Python: data, AI, automation, security scripting and cloud. It's the gentlest start for most people.\n• JavaScript: websites and web apps.\n• Java or C#: large company back-end systems and Android.\nLearn one language well and build small projects. Switching later is much easier than people think.", links: [{ label: "Software Developer", href: "/careers/software-developer/" }, { label: "Data Analyst", href: "/careers/data-analyst/" }, { label: "Take the assessment", href: "/assessment/" }] };
+  }
+
+  // 2b. Long-term, higher-paid roles that are harder to automate
+  if (/(manage|lead|senior|long.?term|grow|money|high.?pay|well.?paid|earn more).*(ai|automat|replace)|(ai|automat).*(can.?t|cannot|won.?t|not) (replace|remove)|ai.?proof|future.?proof/.test(q)) {
+    const lead = ["engineering-manager", "product-manager", "security-manager", "solutions-architect", "qa-manager", "operations-manager"].map((s) => careerBySlug(s)!).filter(Boolean);
+    return { text: `No job is fully AI-proof, but roles built on judgement, accountability and leading people are among the hardest to automate, and they usually grow into senior, better-paid positions over time:\n${lead.map((c) => `• ${c.title}: ${c.oneLiner}`).join("\n")}\nMost of these are reached after a few years in a hands-on role, such as developer, tester, analyst or security analyst. Pay depends on the country and company, so check local sources for figures.`, links: lead.slice(0, 3).map((c) => ({ label: c.title, href: `/careers/${c.slug}/` })).concat([{ label: "Careers in the AI era", href: "/ai-era/" }]) };
   }
 
   // 3. AI replacing jobs
@@ -145,7 +162,7 @@ export function answer(raw: string, report: Report | null): GuideAnswer {
     return { text: "Feeling stuck is normal. Things that help most people:\n• Pick one direction for the next 6 weeks instead of many.\n• Plan small weekly tasks, like the roadmap on this site, and tick them off.\n• Study in short blocks (25–45 minutes) with your phone away.\n• Learn with a friend or online community and share your progress.\nIf stress is affecting your health or sleep, talk to someone you trust or a counsellor.", links: [{ label: "Start a roadmap", href: "/roadmap/" }, { label: "Take the assessment", href: "/assessment/" }] };
   }
 
-  // 11. Salary
+  // 12. Salary
   if (/salary|pay|earn|money|income/.test(q)) {
     return { text: "Salaries depend heavily on the country, city, company and your experience, so I don't give numbers. Check official statistics or local job sites for the exact role and country you're considering. On the career pages you'll find the skills that typically lead to better-paid senior roles.", links: [{ label: "All careers", href: "/careers/" }] };
   }
@@ -165,6 +182,8 @@ export const GUIDE_SUGGESTIONS = [
   "What should I study for my Bachelor's?",
   "Data analyst or software developer?",
   "How can I change from my current job into IT?",
+  "Which management jobs can AI not replace?",
+  "Is QA software testing a good career?",
   "I keep losing focus. What should I do?",
   "Study in Canada",
 ];
