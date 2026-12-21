@@ -11,7 +11,7 @@ const CHALLENGES = [
   { title: "I don't know what career suits me.", body: "A conversational assessment maps your interests, strengths and priorities to realistic technology and business careers.", href: "/assessment/", cta: "Take the assessment" },
   { title: "I keep switching between skills.", body: "Pick one direction and follow a month-by-month roadmap with weekly tasks, so progress builds instead of resetting.", href: "/roadmap/", cta: "See how roadmaps work" },
   { title: "I don't know which Master's to choose.", body: "Compare programmes by country, language, tuition and requirements, using details checked against official university pages.", href: "/masters/", cta: "Open the Master's Finder" },
-  { title: "I want to study or work abroad.", body: "See which of 10 countries fit your budget and plans to stay after graduating, with post-study work rules from official government sources.", href: "/where-to-study/", cta: "Where can I study?" },
+  { title: "I want to study or work abroad.", body: "See which of 12 countries fit your budget and plans to stay after graduating, with post-study work rules from official government sources.", href: "/where-to-study/", cta: "Where can I study?" },
 ];
 
 const STEPS = [
@@ -123,7 +123,7 @@ export default function Home() {
           <div>
             <p className="eyebrow mb-3">Study abroad</p>
             <h2 id="where" className="text-2xl font-bold sm:text-3xl">Where can I study, and stay after?</h2>
-            <p className="muted mt-3 max-w-xl leading-relaxed">Compare the top 10 countries for studying and building a life afterwards. We weigh tuition for your citizenship, post-study work rights and residency paths, then suggest well-known universities.</p>
+            <p className="muted mt-3 max-w-xl leading-relaxed">Compare 12 popular countries for studying and building a life afterwards. We weigh tuition for your citizenship, post-study work rights and residency paths, then suggest well-known universities.</p>
             <Link href="/where-to-study/" className="btn-primary mt-7 no-underline">Find my countries</Link>
           </div>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">

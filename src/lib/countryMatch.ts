@@ -16,7 +16,7 @@ export interface CountryMatch {
   cautions: string[];
 }
 
-const ENGLISH_SPEAKING = new Set(["IE", "GB", "CA", "AU"]);
+const ENGLISH_SPEAKING = new Set(["IE", "GB", "CA", "AU", "US", "NZ"]);
 
 export function matchCountries(p: StudyPrefs, countries: StudyCountry[] = STUDY_COUNTRIES): CountryMatch[] {
   return countries
@@ -48,6 +48,14 @@ export function matchCountries(p: StudyPrefs, countries: StudyCountry[] = STUDY_
       if (c.code === "GB" && p.priority === "settle") {
         score -= 12;
         cautions.push("The UK is moving to a 10-year baseline for settlement, and Graduate route time doesn't count.");
+      }
+      if (c.code === "US") {
+        if (p.priority === "settle") score -= 12;
+        cautions.push("Staying long-term usually needs an employer-sponsored H-1B, which is decided by a yearly lottery.");
+        if (months !== null) reasons.push("STEM graduates can work up to 3 years on OPT plus the STEM extension.");
+      }
+      if (c.code === "NZ" && p.priority === "settle") {
+        reasons.push("A qualifying New Zealand Master's can give all 6 points for skilled residence, with a job at an accredited employer.");
       }
       if (c.code === "DE" && p.priority === "settle") {
         score += 8;

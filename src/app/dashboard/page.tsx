@@ -97,7 +97,7 @@ export default function DashboardPage() {
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2"><ProfileForm /></div>
         <div className="space-y-6">
-          <Card title="Where can I study?" action={{ href: "/where-to-study/", label: "Open" }}><p className="muted text-sm">Top 10 countries ranked for your budget, language and plans to stay.</p></Card>
+          <Card title="Where can I study?" action={{ href: "/where-to-study/", label: "Open" }}><p className="muted text-sm">12 countries ranked for your budget, language and plans to stay.</p></Card>
           <Card title="AI Career Advisor" action={{ href: "/advisor/", label: "Open" }}><p className="muted text-sm">Discuss your results and next steps.</p></Card>
           {session && <AccountCard />}
           <Card title="Data on this device">
@@ -138,7 +138,7 @@ function ProfileForm() {
     const err = await syncProfile();
     setStatus(err ? { tone: "warn", text: `Saved on this device, but syncing failed: ${err}` } : { tone: "ok", text: "Preferences saved." });
   }
-  const targets = ["Germany", "Poland", "Austria", "Finland", "Sweden", "Norway", "Netherlands", "Denmark", "Ireland", "United Kingdom", "Canada", "Australia"];
+  const targets = ["Germany", "Poland", "Austria", "Finland", "Sweden", "Norway", "Netherlands", "Denmark", "Ireland", "United Kingdom", "Canada", "Australia", "United States", "New Zealand"];
   return (
     <form className="card space-y-4 p-6" onSubmit={save}>
       <h2 className="font-semibold">My Career Profile</h2>

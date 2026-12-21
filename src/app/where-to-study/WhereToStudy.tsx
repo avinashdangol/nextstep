@@ -22,7 +22,7 @@ export function WhereToStudy() {
 
   return (
     <>
-      <PageHeader eyebrow="Where can I study?" title="Top 10 countries for studying and building a life after" intro="Tell us a little about your situation. We rank ten countries known for post-study work and settlement options, explain why, and suggest well-known universities to start with." />
+      <PageHeader eyebrow="Where can I study?" title="12 countries for studying and building a life after" intro="Tell us a little about your situation. We rank twelve countries, including the USA and New Zealand, known for post-study work and settlement options, explain why, and suggest well-known universities to start with." />
       <div className="container-page mb-8"><div className="max-w-3xl"><ImmigrationDisclaimer /></div></div>
 
       <div className="container-page grid gap-8 lg:grid-cols-[18rem_1fr]">

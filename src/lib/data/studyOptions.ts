@@ -180,6 +180,43 @@ export const STUDY_COUNTRIES: StudyCountry[] = [
       { name: "Monash University", city: "Melbourne", url: "https://www.monash.edu" },
     ],
   },
+  {
+    code: "US", name: "United States", eu: false, tierNonEU: 3, tierEU: 3,
+    tuitionNote: "International students pay full fees set by each university; costs vary widely between public and private universities and states.",
+    postStudyMonths: 12, postStudyNote: "Up to 12 months of post-completion OPT. Graduates in eligible STEM fields can apply for a 24-month STEM OPT extension (up to 3 years in total).",
+    settlement: "There is no direct post-study route to a green card. Most graduates need an employer to sponsor an H-1B work visa: the yearly cap is 65,000, plus 20,000 for US master's graduates, and selection is a lottery (weighted by wage level since February 2026). A September 2026 proclamation requires a $100,000 payment for some new H-1B petitions for workers outside the US; this is being challenged in court. Many people never get selected, so plan a backup.",
+    settlementSources: [
+      { label: "USCIS Policy Manual – practical training (OPT and STEM OPT)", url: "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5" },
+      { label: "Federal Register – H-1B weighted selection rule", url: "https://www.federalregister.gov/documents/2025/12/29/2025-23853/weighted-selection-process-for-registrants-and-petitioners-seeking-to-file-cap-subject-h-1b" },
+      { label: "Federal Register – H-1B $100,000 payment proclamation", url: "https://www.federalregister.gov/documents/2026/09/23/2026-19554/restriction-on-entry-of-certain-nonimmigrant-workers" },
+    ],
+    localLanguage: "English", localLanguageHelps: "English-speaking country.",
+    portal: { label: "EducationUSA (US State Department)", url: "https://educationusa.state.gov" },
+    universities: [
+      { name: "Massachusetts Institute of Technology (MIT)", city: "Cambridge, MA", url: "https://www.mit.edu" },
+      { name: "Georgia Institute of Technology", city: "Atlanta, GA", url: "https://www.gatech.edu" },
+      { name: "University of Illinois Urbana-Champaign", city: "Urbana-Champaign, IL", url: "https://illinois.edu" },
+      { name: "Arizona State University", city: "Tempe, AZ", url: "https://www.asu.edu" },
+    ],
+  },
+  {
+    code: "NZ", name: "New Zealand", eu: false, tierNonEU: 3, tierEU: 3,
+    tuitionNote: "International students pay international fees set by each university.",
+    postStudyMonths: 36, postStudyNote: "A Master's with at least 30 weeks of full-time study in New Zealand can lead to a Post-Study Work Visa of up to 3 years (you can hold only one).",
+    settlement: "The Skilled Migrant Category is points-based: you need 6 points and a skilled job or job offer with an accredited employer. A qualifying New Zealand Master's can give all 6 points. Other pathways need several years of work experience, including New Zealand experience.",
+    settlementSources: [
+      { label: "Immigration NZ – Post Study Work Visa", url: "https://www.immigration.govt.nz/visas/post-study-work-visa/" },
+      { label: "Immigration NZ – Skilled Migrant Category", url: "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/" },
+    ],
+    localLanguage: "English", localLanguageHelps: "English-speaking country.",
+    portal: { label: "Study with New Zealand (official)", url: "https://www.studywithnewzealand.govt.nz" },
+    universities: [
+      { name: "University of Auckland", city: "Auckland", url: "https://www.auckland.ac.nz" },
+      { name: "Victoria University of Wellington", city: "Wellington", url: "https://www.wgtn.ac.nz" },
+      { name: "University of Canterbury", city: "Christchurch", url: "https://www.canterbury.ac.nz" },
+      { name: "University of Otago", city: "Dunedin", url: "https://www.otago.ac.nz" },
+    ],
+  },
 ];
 
 /** Master's subjects to search for, per career. */
