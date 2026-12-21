@@ -24,7 +24,56 @@ async function fetchAll(keys: string[]): Promise<Record<string, number | null>> 
   return out;
 }
 
+// SHA-256 of the stats password. This only keeps casual visitors out: the site has no server,
+// and the counters themselves are public. Ask to change it by replacing this hash.
+const PASS_HASH = "95b84f95feb66186d124cbe2452c7d0e83105dbe24538ea7e224bd55882a1567";
+const UNLOCK_KEY = "nextstep.stats-unlocked";
+
+async function sha256(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 export function StatsView() {
+  const [unlocked, setUnlocked] = useState<boolean | null>(null);
+  useEffect(() => {
+    try {
+      setUnlocked(localStorage.getItem(UNLOCK_KEY) === PASS_HASH);
+    } catch {
+      setUnlocked(false);
+    }
+  }, []);
+  if (unlocked === null) return null;
+  if (!unlocked) return <Unlock onDone={() => setUnlocked(true)} />;
+  return <Stats onLock={() => { try { localStorage.removeItem(UNLOCK_KEY); } catch {} setUnlocked(false); }} />;
+}
+
+function Unlock({ onDone }: { onDone: () => void }) {
+  const [pw, setPw] = useState("");
+  const [error, setError] = useState(false);
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if ((await sha256(pw.trim())) === PASS_HASH) {
+      try { localStorage.setItem(UNLOCK_KEY, PASS_HASH); } catch {}
+      setOptedOut(true); // the owner's own visits stop counting on this device
+      onDone();
+    } else setError(true);
+  }
+  return (
+    <section className="container-page max-w-md py-24">
+      <h1 className="text-2xl font-bold">Visitor stats</h1>
+      <p className="muted mt-2">This page is for the site owner.</p>
+      <form onSubmit={submit} className="mt-6 space-y-3">
+        <label className="label" htmlFor="stats-pw">Password</label>
+        <input id="stats-pw" type="password" autoComplete="current-password" className="input" value={pw} onChange={(e) => { setPw(e.target.value); setError(false); }} />
+        {error && <p className="text-sm text-red-700">That password isn&rsquo;t right.</p>}
+        <button className="btn-primary" type="submit">Open stats</button>
+      </form>
+    </section>
+  );
+}
+
+function Stats({ onLock }: { onLock: () => void }) {
   const days = lastDays(7);
   const [data, setData] = useState<Record<string, number | null> | null>(null);
   const [loading, setLoading] = useState(false);
@@ -58,6 +107,7 @@ export function StatsView() {
         <div className="flex flex-wrap items-center gap-3">
           <button className="btn-primary" onClick={load} disabled={loading}>{loading ? "Loading… (about 10 seconds)" : "Refresh"}</button>
           {updated && <span className="muted text-sm">Updated {updated}</span>}
+          <button className="btn-secondary ml-auto" onClick={onLock}>Lock this page</button>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
