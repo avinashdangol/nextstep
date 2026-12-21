@@ -6,10 +6,16 @@ import { Footer } from "@/components/Footer";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
+const SITE = "https://avinashdangol.github.io/nextstep";
+const OG_IMAGE = { url: `${SITE}/og.png`, width: 1200, height: 630, alt: "NEXTSTEP – Find Your Direction. Build Your Future." };
+const DESCRIPTION = "Free career and education guidance: discover what suits you, find the right Master's, compare countries to study and settle in, and build a practical plan.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(`${SITE}/`),
   title: { default: "NEXTSTEP – Find Your Direction. Build Your Future.", template: "%s · NEXTSTEP" },
-  description: "Free AI-assisted career and education guidance: discover what suits you, compare Master's programmes, explore study-abroad pathways and build a practical learning roadmap.",
-  openGraph: { title: "NEXTSTEP", description: "Find Your Direction. Build Your Future.", type: "website" },
+  description: DESCRIPTION,
+  openGraph: { title: "NEXTSTEP – Find Your Direction. Build Your Future.", description: DESCRIPTION, type: "website", siteName: "NEXTSTEP", url: `${SITE}/`, images: [OG_IMAGE], locale: "en_GB" },
+  twitter: { card: "summary_large_image", title: "NEXTSTEP – Find Your Direction. Build Your Future.", description: DESCRIPTION, images: [OG_IMAGE.url] },
 };
 
 export const viewport: Viewport = { themeColor: "#FAF8F4", width: "device-width", initialScale: 1 };

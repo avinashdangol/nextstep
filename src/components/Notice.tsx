@@ -16,7 +16,7 @@ export function Notice({ tone = "info", title, children }: { tone?: "info" | "wa
 
 export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title: string; intro?: ReactNode }) {
   return (
-    <div className="container-page pb-8 pt-12 sm:pt-16">
+    <div className="container-page stagger pb-8 pt-12 sm:pt-16">
       {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
       <h1 className="max-w-3xl text-3xl font-bold sm:text-[2.6rem] sm:leading-[1.1]">{title}</h1>
       {intro && <div className="muted mt-4 max-w-2xl text-[17px] leading-relaxed">{intro}</div>}

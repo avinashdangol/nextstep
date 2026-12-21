@@ -10,6 +10,7 @@
   :focus-visible { @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-paper; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
   }
 }
 
@@ -26,6 +27,36 @@
   .input { @apply w-full rounded-xl border border-line bg-white px-4 py-2.5 text-[15px] text-navy placeholder:text-navy-300 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-100; }
   .label { @apply mb-1.5 block text-sm font-medium text-navy-700; }
   .fade-in { animation: fadeIn 260ms ease-out both; }
+  .card-hover { @apply transition-[transform,box-shadow,border-color] duration-300 ease-out; }
+  .card-hover:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(15, 27, 51, 0.28); }
+  .btn-primary { box-shadow: 0 8px 20px -12px rgba(36, 87, 214, 0.7); }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn { transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms cubic-bezier(.2,.7,.2,1), transform 700ms cubic-bezier(.2,.7,.2,1); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .bar-fill { animation: barGrow 1s cubic-bezier(.2,.7,.2,1) both; transform-origin: left; }
+  .stagger > * { animation: riseIn 700ms cubic-bezier(.2,.7,.2,1) both; }
+  .stagger > *:nth-child(2) { animation-delay: 90ms; }
+  .stagger > *:nth-child(3) { animation-delay: 180ms; }
+  .stagger > *:nth-child(4) { animation-delay: 270ms; }
+  .stagger > *:nth-child(5) { animation-delay: 360ms; }
+  .float-slow { animation: floatY 6s ease-in-out infinite; }
+  .hero-grid { background-image: linear-gradient(rgba(15,27,51,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(15,27,51,0.045) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%); }
+  .hero-glow { background: radial-gradient(closest-side, rgba(36,87,214,0.14), transparent); animation: drift 14s ease-in-out infinite alternate; }
+  .link-underline { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 300ms ease; }
+  .link-underline:hover { background-size: 100% 1px; }
+  .typing-dot { animation: pulseDot 1.2s ease-in-out infinite; }
 }
 
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes drift { from { transform: translate(-6%, -4%) scale(1); } to { transform: translate(8%, 6%) scale(1.15); } }
+@keyframes pulseDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes selectPulse { 0% { box-shadow: 0 0 0 0 rgba(36,87,214,.35); } 100% { box-shadow: 0 0 0 10px rgba(36,87,214,0); } }
+
+/* Google website translator: hide its toolbar and keep layout stable */
+iframe.skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }

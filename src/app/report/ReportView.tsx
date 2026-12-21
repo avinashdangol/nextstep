@@ -65,7 +65,7 @@ export function ReportView() {
             {report.topDimensions.map((d) => (
               <li key={d.dim} className="grid grid-cols-[minmax(0,11rem)_1fr_2.5rem] items-center gap-3 text-sm">
                 <span className="truncate text-navy-700">{d.label}</span>
-                <span className="h-2 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full bg-brand" style={{ width: `${Math.max(2, d.score)}%` }} /></span>
+                <span className="h-2 overflow-hidden rounded-full bg-line"><span className="bar-fill block h-full rounded-full bg-brand" style={{ width: `${Math.max(2, d.score)}%` }} /></span>
                 <span className="text-right tabular-nums text-navy-500">{d.score}</span>
               </li>
             ))}
@@ -116,8 +116,9 @@ export function ReportView() {
         </section>
       )}
 
-      <section className="container-page mt-14 grid gap-5 md:grid-cols-3">
+      <section className="container-page mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         <NextCard title="Ask the advisor" body="Discuss your results with the AI career advisor." href="/advisor/" />
+        <NextCard title="Where can I study?" body="Top 10 countries for your budget and plans to stay." href="/where-to-study/" />
         <NextCard title="Compare Master's programmes" body="Filter programmes that fit your direction." href="/masters/" />
         <NextCard title="Retake the assessment" body="Answers changed? Run it again any time." href="/assessment/" />
       </section>
@@ -128,7 +129,7 @@ export function ReportView() {
 function MatchCard({ m, compact, saved, onSave, onRoadmap, active }: { m: CareerMatch; compact?: boolean; saved: boolean; onSave: () => void; onRoadmap: () => void; active: boolean }) {
   const c = careerBySlug(m.slug)!;
   return (
-    <article className="card flex flex-col p-6">
+    <article className="card card-hover fade-in flex flex-col p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <Link href={`/careers/${c.slug}/`} className="text-lg font-semibold text-navy no-underline hover:underline">{c.title}</Link>
@@ -162,7 +163,7 @@ function MatchCard({ m, compact, saved, onSave, onRoadmap, active }: { m: Career
 
 function NextCard({ title, body, href }: { title: string; body: string; href: string }) {
   return (
-    <Link href={href} className="card p-6 no-underline hover:border-brand/40">
+    <Link href={href} className="card card-hover p-6 no-underline hover:border-brand/40">
       <h3 className="font-semibold text-navy">{title} →</h3>
       <p className="muted mt-1 text-sm">{body}</p>
     </Link>

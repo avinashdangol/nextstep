@@ -97,6 +97,7 @@ export default function DashboardPage() {
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2"><ProfileForm /></div>
         <div className="space-y-6">
+          <Card title="Where can I study?" action={{ href: "/where-to-study/", label: "Open" }}><p className="muted text-sm">Top 10 countries ranked for your budget, language and plans to stay.</p></Card>
           <Card title="AI Career Advisor" action={{ href: "/advisor/", label: "Open" }}><p className="muted text-sm">Discuss your results and next steps.</p></Card>
           {session && <AccountCard />}
           <Card title="Data on this device">
@@ -112,7 +113,7 @@ export default function DashboardPage() {
 
 function Card({ title, action, children }: { title: string; action?: { href: string; label: string }; children: React.ReactNode }) {
   return (
-    <section className="card p-6">
+    <section className="card card-hover fade-in p-6">
       <div className="mb-4 flex items-baseline justify-between gap-3">
         <h2 className="font-semibold">{title}</h2>
         {action && <Link href={action.href} className="text-sm font-semibold text-brand no-underline hover:underline">{action.label} →</Link>}

@@ -121,7 +121,7 @@ export function Finder() {
           ) : (
             <ul className="space-y-4">
               {results.map((p) => (
-                <li key={p.id} className="card p-6">
+                <li key={p.id} className="card card-hover fade-in p-6">
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                     <div>
                       <p className="text-sm text-navy-500">{p.university} · {p.city}, {countryName(p.country)}</p>

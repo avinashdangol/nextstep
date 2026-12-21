@@ -1,11 +1,17 @@
 import Link from "next/link";
 import { CAREERS } from "@/lib/data/careers";
+import { QUESTIONS } from "@/lib/data/questions";
+import { SEED_PROGRAMMES } from "@/lib/data/programmes";
+import { STUDY_COUNTRIES } from "@/lib/data/studyOptions";
+import { Reveal } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
+import { HeroDemo } from "@/components/HeroDemo";
 
 const CHALLENGES = [
   { title: "I don't know what career suits me.", body: "A conversational assessment maps your interests, strengths and priorities to realistic technology and business careers.", href: "/assessment/", cta: "Take the assessment" },
   { title: "I keep switching between skills.", body: "Pick one direction and follow a month-by-month roadmap with weekly tasks, so progress builds instead of resetting.", href: "/roadmap/", cta: "See how roadmaps work" },
   { title: "I don't know which Master's to choose.", body: "Compare programmes by country, language, tuition and requirements, using details checked against official university pages.", href: "/masters/", cta: "Open the Master's Finder" },
-  { title: "I want to study or work abroad.", body: "Understand student visas, post-study work options and qualification recognition, with links to official government sources.", href: "/study-abroad/", cta: "Explore countries" },
+  { title: "I want to study or work abroad.", body: "See which of 10 countries fit your budget and plans to stay after graduating, with post-study work rules from official government sources.", href: "/where-to-study/", cta: "Where can I study?" },
 ];
 
 const STEPS = [
@@ -20,8 +26,11 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="container-page grid items-center gap-12 pb-20 pt-14 sm:pt-24 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="fade-in">
+      <section className="relative overflow-hidden">
+      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="hero-glow pointer-events-none absolute -top-40 right-[-10%] h-[36rem] w-[36rem] rounded-full" aria-hidden="true" />
+      <div className="container-page relative grid items-center gap-12 pb-20 pt-14 sm:pt-24 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="stagger">
           <p className="eyebrow mb-5">Free career & education guidance</p>
           <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-6xl">Feeling Lost About Your Future?</h1>
           <p className="muted mt-6 max-w-xl text-lg leading-relaxed">
@@ -33,21 +42,42 @@ export default function Home() {
           </div>
           <p className="muted mt-5 text-sm">About 10 minutes · No sign-up needed · Progress saves automatically</p>
         </div>
-        <HeroCard />
+        <div className="float-slow"><HeroDemo /></div>
+      </div>
+      </section>
+
+      {/* Real numbers, not marketing claims */}
+      <section className="border-y border-line bg-white" aria-label="What's inside">
+        <dl className="container-page grid grid-cols-2 gap-6 py-10 text-center md:grid-cols-4">
+          {[
+            [QUESTIONS.length, "adaptive questions"],
+            [CAREERS.length, "careers explained"],
+            [STUDY_COUNTRIES.length, "countries compared"],
+            [SEED_PROGRAMMES.length, "verified Master's programmes"],
+          ].map(([n, l]) => (
+            <div key={l as string}>
+              <dt className="sr-only">{l}</dt>
+              <dd className="text-3xl font-extrabold text-navy sm:text-4xl"><CountUp to={n as number} /></dd>
+              <dd className="muted mt-1 text-sm">{l}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* Challenges */}
-      <section className="border-y border-line bg-white" aria-labelledby="challenges">
+      <section className="bg-white" aria-labelledby="challenges">
         <div className="container-page py-20">
           <h2 id="challenges" className="max-w-2xl text-2xl font-bold sm:text-3xl">Which of these sounds like you?</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
             {CHALLENGES.map((c, i) => (
-              <Link key={c.title} href={c.href} className="card group p-7 no-underline transition-colors hover:border-brand/40">
+              <Reveal key={c.title} delay={i * 80}>
+              <Link href={c.href} className="card card-hover group block h-full p-7 no-underline hover:border-brand/40">
                 <span className="text-sm font-semibold text-navy-300">0{i + 1}</span>
                 <h3 className="mt-3 text-lg font-semibold">{c.title}</h3>
                 <p className="muted mt-2 leading-relaxed">{c.body}</p>
-                <span className="mt-5 inline-block text-sm font-semibold text-brand group-hover:underline">{c.cta} →</span>
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand">{c.cta} <span className="transition-transform group-hover:translate-x-1">→</span></span>
               </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -59,11 +89,11 @@ export default function Home() {
         <h2 id="how" className="max-w-2xl text-2xl font-bold sm:text-3xl">From confusion to a clear plan, in five steps</h2>
         <ol className="mt-12 grid gap-6 md:grid-cols-5">
           {STEPS.map(([title, body], i) => (
-            <li key={title} className="relative">
-              <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-sm font-bold text-brand">{i + 1}</div>
+            <Reveal as="li" key={title} delay={i * 90} className="relative">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-navy text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(15,27,51,0.6)]">{i + 1}</div>
               <h3 className="font-semibold">{title}</h3>
               <p className="muted mt-1.5 text-sm leading-relaxed">{body}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </section>
@@ -81,10 +111,27 @@ export default function Home() {
           </div>
           <div className="mt-10 flex flex-wrap gap-2">
             {CAREERS.map((c) => (
-              <Link key={c.slug} href={`/careers/${c.slug}/`} className="chip py-2 text-sm no-underline hover:border-brand/40">{c.title}</Link>
+              <Link key={c.slug} href={`/careers/${c.slug}/`} className="chip py-2 text-sm no-underline transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand">{c.title}</Link>
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Where to study */}
+      <section className="container-page pt-20" aria-labelledby="where">
+        <Reveal className="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow mb-3">Study abroad</p>
+            <h2 id="where" className="text-2xl font-bold sm:text-3xl">Where can I study, and stay after?</h2>
+            <p className="muted mt-3 max-w-xl leading-relaxed">Compare the top 10 countries for studying and building a life afterwards. We weigh tuition for your citizenship, post-study work rights and residency paths, then suggest well-known universities.</p>
+            <Link href="/where-to-study/" className="btn-primary mt-7 no-underline">Find my countries</Link>
+          </div>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {STUDY_COUNTRIES.map((c, i) => (
+              <Reveal as="li" key={c.code} delay={i * 50}><Link href="/where-to-study/" className="card card-hover block px-4 py-3 text-sm font-medium text-navy no-underline">{c.name}</Link></Reveal>
+            ))}
+          </ul>
+        </Reveal>
       </section>
 
       {/* Principles */}
@@ -98,13 +145,16 @@ export default function Home() {
       </section>
 
       <section className="container-page">
-        <div className="card flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center sm:p-10">
-          <div>
-            <h2 className="text-2xl font-bold">Ready to find your direction?</h2>
-            <p className="muted mt-2">Start with the assessment. You can pause and come back any time.</p>
+        <Reveal className="relative overflow-hidden rounded-2xl bg-navy p-8 text-white sm:p-12">
+          <div className="hero-glow pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full opacity-60" aria-hidden="true" />
+          <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="text-2xl font-bold text-white sm:text-3xl">Ready to find your direction?</h2>
+              <p className="mt-2 text-white/70">Start with the assessment. You can pause and come back any time.</p>
+            </div>
+            <Link href="/assessment/" className="btn bg-white text-navy no-underline hover:bg-brand-50">Discover My Direction</Link>
           </div>
-          <Link href="/assessment/" className="btn-primary no-underline">Discover My Direction</Link>
-        </div>
+        </Reveal>
       </section>
     </>
   );
@@ -112,26 +162,9 @@ export default function Home() {
 
 function Principle({ title, body }: { title: string; body: string }) {
   return (
-    <div className="card p-6">
+    <div className="card card-hover p-6">
       <h3 className="font-semibold">{title}</h3>
       <p className="muted mt-2 text-sm leading-relaxed">{body}</p>
-    </div>
-  );
-}
-
-function HeroCard() {
-  return (
-    <div className="card fade-in p-6 shadow-[0_20px_60px_-30px_rgba(15,27,51,0.25)] sm:p-8" aria-hidden="true">
-      <p className="text-xs font-semibold uppercase tracking-wider text-navy-300">Question 4 of about 20</p>
-      <p className="mt-3 text-lg font-semibold">Which problem would you enjoy solving?</p>
-      <div className="mt-5 space-y-2.5">
-        <div className="rounded-xl border border-brand bg-brand-50 px-4 py-3 text-sm font-medium">Finding why a computer system is not working</div>
-        <div className="rounded-xl border border-line px-4 py-3 text-sm">Understanding why a business process is inefficient</div>
-        <div className="flex gap-2 pt-1">
-          {["Both", "Neither", "I don't know yet"].map((l) => <span key={l} className="chip">{l}</span>)}
-        </div>
-      </div>
-      <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-line"><div className="h-full w-1/5 rounded-full bg-grow" /></div>
     </div>
   );
 }
