@@ -9,17 +9,17 @@ const ICONS: Record<string, React.ReactNode> = {
 };
 
 const TILES = [
-  { icon: "compass", cls: "left-[3%] top-[12%] h-16 w-16", delay: "0s", dur: "7s" },
-  { icon: "cap", cls: "left-[40%] top-[6%] h-14 w-14", delay: "-2s", dur: "8s" },
+  { icon: "compass", cls: "left-[26%] top-[3%] h-14 w-14", delay: "0s", dur: "7s" },
+  { icon: "cap", cls: "left-[44%] top-[7%] h-14 w-14", delay: "-2s", dur: "8s" },
   { icon: "globe", cls: "right-[3%] top-[10%] h-20 w-20", delay: "-4s", dur: "9s" },
-  { icon: "briefcase", cls: "left-[46%] bottom-[8%] h-16 w-16", delay: "-1s", dur: "7.5s" },
+  { icon: "briefcase", cls: "left-[53%] bottom-[4%] h-16 w-16", delay: "-1s", dur: "7.5s" },
   { icon: "chart", cls: "right-[6%] bottom-[6%] h-14 w-14", delay: "-3s", dur: "8.5s" },
-  { icon: "spark", cls: "left-[1%] bottom-[14%] h-12 w-12", delay: "-5s", dur: "6.5s" },
+  { icon: "spark", cls: "left-[36%] bottom-[2%] h-11 w-11", delay: "-5s", dur: "6.5s" },
 ];
 
 export function HeroTiles() {
   return (
-    <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
       {TILES.map((t) => (
         <div key={t.icon} className={`glass-tile absolute ${t.cls}`} style={{ animationDelay: t.delay, animationDuration: t.dur }}>
           <svg viewBox="0 0 24 24" className="h-1/2 w-1/2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{ICONS[t.icon]}</svg>
