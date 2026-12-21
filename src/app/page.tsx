@@ -37,8 +37,8 @@ export default function Home() {
             Discover what suits you, find the right degree, explore global opportunities and create a career plan that actually makes sense.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/assessment/" className="btn-primary no-underline">Discover My Direction</Link>
-            <Link href="/careers/" className="btn-secondary no-underline">Explore Career Paths</Link>
+            <Link href="/assessment/" data-track="hero-discover" className="btn-primary no-underline">Discover My Direction</Link>
+            <Link href="/careers/" data-track="hero-careers" className="btn-secondary no-underline">Explore Career Paths</Link>
           </div>
           <p className="muted mt-5 text-sm">About 10 minutes · No sign-up needed · Progress saves automatically</p>
         </div>
@@ -124,7 +124,7 @@ export default function Home() {
             <p className="eyebrow mb-3">Study abroad</p>
             <h2 id="where" className="text-2xl font-bold sm:text-3xl">Where can I study, and stay after?</h2>
             <p className="muted mt-3 max-w-xl leading-relaxed">Compare 12 popular countries for studying and building a life afterwards. We weigh tuition for your citizenship, post-study work rights and residency paths, then suggest well-known universities.</p>
-            <Link href="/where-to-study/" className="btn-primary mt-7 no-underline">Find my countries</Link>
+            <Link href="/where-to-study/" data-track="home-find-countries" className="btn-primary mt-7 no-underline">Find my countries</Link>
           </div>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {STUDY_COUNTRIES.map((c, i) => (
@@ -152,7 +152,7 @@ export default function Home() {
               <h2 className="text-2xl font-bold text-white sm:text-3xl">Ready to find your direction?</h2>
               <p className="mt-2 text-white/70">Start with the assessment. You can pause and come back any time.</p>
             </div>
-            <Link href="/assessment/" className="btn bg-white text-navy no-underline hover:bg-brand-50">Discover My Direction</Link>
+            <Link href="/assessment/" data-track="cta-discover" className="btn bg-white text-navy no-underline hover:bg-brand-50">Discover My Direction</Link>
           </div>
         </Reveal>
       </section>

@@ -7,6 +7,7 @@ import { buildReport, nextQuestion, progress, replay } from "@/lib/engine";
 import { setStore, syncAssessment, useStore } from "@/lib/store";
 import type { Choice } from "@/lib/types";
 import { Notice } from "@/components/Notice";
+import { hit } from "@/lib/analytics";
 
 export function AssessmentFlow() {
   const store = useStore();
@@ -26,6 +27,7 @@ export function AssessmentFlow() {
 
   function answer(choice: Choice) {
     if (!q) return;
+    if (answeredIds.length === 0) hit("click-assess-start");
     const nextAnswers = { ...answers, [q.id]: choice };
     setStore({ assessment: { answers: nextAnswers, updatedAt: new Date().toISOString(), completed: false, remoteId: store.assessment?.remoteId } });
     syncAssessment().then(setSyncError);
@@ -44,6 +46,7 @@ export function AssessmentFlow() {
 
   async function finish() {
     setFinishing(true);
+    hit("click-assess-finish");
     const report = buildReport(state);
     setStore({ report, assessment: { answers, updatedAt: new Date().toISOString(), completed: true, remoteId: store.assessment?.remoteId } });
     const err = await syncAssessment();

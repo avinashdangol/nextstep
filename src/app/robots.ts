@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
 export const dynamic = "force-static";
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin/", "/dashboard/", "/report/"] }], sitemap: "https://avinashdangol.github.io/nextstep/sitemap.xml" };
+  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin/", "/dashboard/", "/report/", "/stats/"] }], sitemap: "https://avinashdangol.github.io/nextstep/sitemap.xml" };
 }
