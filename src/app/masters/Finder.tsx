@@ -71,7 +71,7 @@ export function Finder() {
 
   return (
     <>
-      <PageHeader eyebrow="Master's Degree Finder" title="Find a Master's that fits" intro="Every programme links to its official university page and shows when we last checked it. Fields the university didn't publish are marked as not stated rather than guessed." />
+      <PageHeader eyebrow="Master's Degree Finder" title="Find a Master's that fits" intro={<>Every programme links to its official university page and shows when we last checked it. Fields the university didn&rsquo;t publish are marked as not stated rather than guessed. Interested in management or an MBA? <a href="#management" className="text-brand">See management degrees</a>.</>} />
       <div className="container-page mb-6"><div className="max-w-3xl">
         <Notice>
           This is a carefully verified starting set ({programmes.length} programmes), not a complete catalogue. Fees for international students change yearly; a "free" label appears only where free tuition for non-EU students has been confirmed.

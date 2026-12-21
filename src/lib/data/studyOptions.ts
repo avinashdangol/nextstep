@@ -234,4 +234,10 @@ export const CAREER_SUBJECTS: Record<string, string[]> = {
   "product-owner": ["Information Systems", "Technology Management", "Innovation Management"],
   "technology-consultant": ["Information Systems", "Technology Management", "Business Informatics"],
   "solutions-architect": ["Computer Science", "Software Engineering", "Information Systems"],
+  "digital-marketing-specialist": ["Marketing", "Digital Marketing", "Management"],
+  "financial-analyst": ["Finance", "Accounting and Finance", "Economics"],
+  "accountant": ["Accounting", "Accounting and Finance", "Auditing"],
+  "hr-specialist": ["Human Resource Management", "Organisational Psychology", "Management"],
+  "supply-chain-analyst": ["Supply Chain Management", "Logistics", "Operations Management"],
+  "hospitality-manager": ["Hospitality Management", "Tourism Management", "Events Management"],
 };

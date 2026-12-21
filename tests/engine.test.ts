@@ -69,3 +69,13 @@ test("seed programmes carry sources and a last-checked date", () => {
     assert.ok(p.programmeUrl.startsWith("https://"));
   }
 });
+
+test("management-minded answers lead to management careers", async () => {
+  const { buildReport } = await import("../src/lib/engine.ts");
+  const base = { infrastructure: 0, security: 0, software: 0, data: 0, ai: 0, business: 0, people: 0, leadership: 0, creativity: 0, analytical: 0 };
+  const top = (s: Partial<typeof base>) => buildReport({ answers: {}, scores: { ...base, ...s }, prefs: {} }).matches[0].slug;
+  assert.equal(top({ people: 8, leadership: 7, business: 5 }), "hr-specialist");
+  assert.equal(top({ creativity: 8, business: 6, people: 5 }), "digital-marketing-specialist");
+  assert.ok(["accountant", "financial-analyst"].includes(top({ analytical: 8, business: 6, data: 5 })));
+  assert.equal(top({ software: 8, ai: 6, analytical: 6 }), "software-developer");
+});

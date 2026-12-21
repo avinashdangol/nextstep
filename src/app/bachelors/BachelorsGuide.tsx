@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { BACHELOR_COUNTRIES, BACHELOR_FIELDS, rankFields } from "@/lib/data/bachelors";
+import { BACHELOR_COUNTRIES, FIELD_GROUPS, rankFields } from "@/lib/data/bachelors";
 import { STUDY_COUNTRIES } from "@/lib/data/studyOptions";
 import { careerBySlug } from "@/lib/data/careers";
 import { useStore } from "@/lib/store";
@@ -12,6 +12,8 @@ export function BachelorsGuide() {
   const { report } = useStore();
   const ranked = useMemo(() => rankFields(report), [report]);
   const [country, setCountry] = useState("DE");
+  const [group, setGroup] = useState<"all" | "tech" | "management" | "other">("all");
+  const shown = ranked.filter((r) => group === "all" || r.field.group === group);
   const bc = BACHELOR_COUNTRIES.find((c) => c.code === country)!;
   const sc = STUDY_COUNTRIES.find((c) => c.code === country)!;
   const matched = report ? ranked.filter((r) => r.score > 0).slice(0, 3) : [];
@@ -51,9 +53,14 @@ export function BachelorsGuide() {
 
         <section>
           <h2 className="mb-1 text-2xl font-bold">Subjects and where they lead</h2>
-          <p className="muted mb-6 text-sm">We don&rsquo;t show salary or job-demand numbers, because they change and vary by country. Career pages explain each role and give a learning roadmap.</p>
+          <p className="muted mb-5 text-sm">We don&rsquo;t show salary or job-demand numbers, because they change and vary by country. Career pages explain each role and give a learning roadmap.</p>
+          <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Subject area">
+            {([["all", "All subjects"], ...FIELD_GROUPS.map((g) => [g.id, g.label])] as [typeof group, string][]).map(([id, label]) => (
+              <button key={id} type="button" aria-pressed={group === id} onClick={() => setGroup(id)} className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${group === id ? "border-brand bg-brand text-white" : "border-line bg-white/[0.04] text-navy-700 hover:border-navy-300"}`}>{label}</button>
+            ))}
+          </div>
           <div className="grid gap-5 lg:grid-cols-2">
-            {ranked.map(({ field }, i) => (
+            {shown.map(({ field }, i) => (
               <Reveal key={field.id} delay={(i % 2) * 60}>
                 <article id={field.id} className="card h-full scroll-mt-24 p-6">
                   <h3 className="text-xl font-semibold text-navy">{field.name}</h3>

@@ -6,6 +6,7 @@ import type { Dimension, Report } from "../types";
 
 export interface BachelorField {
   id: string;
+  group: "tech" | "management" | "other";
   name: string;
   summary: string;
   youStudy: string[];
@@ -18,7 +19,7 @@ export interface BachelorField {
 
 export const BACHELOR_FIELDS: BachelorField[] = [
   {
-    id: "computer-science", name: "Computer Science",
+    id: "computer-science", group: "tech", name: "Computer Science",
     summary: "The broadest route into technology: how software, data and computers work, from theory to building real systems.",
     youStudy: ["Programming and algorithms", "Data structures and databases", "Operating systems and networks", "Maths for computing", "Electives such as AI, security or graphics"],
     careerSlugs: ["software-developer", "ai-engineer", "cloud-engineer", "data-engineer", "solutions-architect", "devops-engineer"],
@@ -28,7 +29,7 @@ export const BACHELOR_FIELDS: BachelorField[] = [
     suitsDims: ["software", "ai", "analytical"],
   },
   {
-    id: "software-engineering", name: "Software Engineering",
+    id: "software-engineering", group: "tech", name: "Software Engineering",
     summary: "Like Computer Science but focused on building reliable software in teams: design, testing, quality and project work.",
     youStudy: ["Programming in several languages", "Software design and architecture", "Testing and quality", "Team projects with real clients", "Requirements and project management"],
     careerSlugs: ["software-developer", "devops-engineer", "solutions-architect", "cloud-engineer"],
@@ -38,7 +39,7 @@ export const BACHELOR_FIELDS: BachelorField[] = [
     suitsDims: ["software", "creativity"],
   },
   {
-    id: "data-science", name: "Data Science and Statistics",
+    id: "data-science", group: "tech", name: "Data Science and Statistics",
     summary: "Turning data into answers: statistics, programming and machine learning applied to real problems.",
     youStudy: ["Statistics and probability", "Python or R programming", "Machine learning", "Databases and data handling", "Communicating results"],
     careerSlugs: ["data-analyst", "data-engineer", "ai-engineer"],
@@ -48,7 +49,7 @@ export const BACHELOR_FIELDS: BachelorField[] = [
     suitsDims: ["data", "analytical", "ai"],
   },
   {
-    id: "cybersecurity", name: "Cybersecurity",
+    id: "cybersecurity", group: "tech", name: "Cybersecurity",
     summary: "Protecting systems and data: how attacks work, how to defend against them and how organisations manage risk.",
     youStudy: ["Networks and operating systems", "Security principles and cryptography", "Ethical hacking in labs", "Incident response", "Law, ethics and risk"],
     careerSlugs: ["cybersecurity-analyst", "cloud-engineer", "systems-analyst"],
@@ -58,7 +59,7 @@ export const BACHELOR_FIELDS: BachelorField[] = [
     suitsDims: ["security", "infrastructure"],
   },
   {
-    id: "information-systems", name: "Information Systems / Business IT",
+    id: "information-systems", group: "tech", name: "Information Systems / Business IT",
     summary: "The bridge between business and technology: how organisations choose, build and run IT to work better.",
     youStudy: ["Business processes and management", "Databases and programming basics", "Systems analysis and design", "Project management", "Data analysis for decisions"],
     careerSlugs: ["it-business-analyst", "systems-analyst", "it-project-manager", "product-owner", "technology-consultant"],
@@ -68,7 +69,7 @@ export const BACHELOR_FIELDS: BachelorField[] = [
     suitsDims: ["business", "people", "leadership"],
   },
   {
-    id: "computer-engineering", name: "Electrical and Computer Engineering",
+    id: "computer-engineering", group: "tech", name: "Electrical and Computer Engineering",
     summary: "Hardware and software together: electronics, chips, embedded devices, robotics and the systems that connect them.",
     youStudy: ["Circuits and electronics", "Embedded programming", "Signals and control systems", "Computer architecture", "Lab and design projects"],
     careerSlugs: ["software-developer", "cloud-engineer", "solutions-architect"],
@@ -78,7 +79,7 @@ export const BACHELOR_FIELDS: BachelorField[] = [
     suitsDims: ["infrastructure", "software", "analytical"],
   },
   {
-    id: "mathematics", name: "Mathematics",
+    id: "mathematics", group: "tech", name: "Mathematics",
     summary: "Deep problem-solving and logic. A flexible degree that many employers and Master's programmes respect.",
     youStudy: ["Calculus and linear algebra", "Probability and statistics", "Proofs and abstract maths", "Modelling and computing", "Electives in finance, physics or computing"],
     careerSlugs: ["data-analyst", "ai-engineer"],
@@ -88,27 +89,87 @@ export const BACHELOR_FIELDS: BachelorField[] = [
     suitsDims: ["analytical", "data"],
   },
   {
-    id: "business", name: "Business and Management",
-    summary: "How organisations work: strategy, marketing, finance, people and operations.",
+    id: "business", group: "management", name: "Business Administration (BBA) / Management",
+    summary: "A broad business degree: how organisations work, from strategy and marketing to finance, people and operations. Many students specialise in the final years.",
     youStudy: ["Management and strategy", "Accounting and finance basics", "Marketing", "Economics", "Team projects and often an internship"],
-    careerSlugs: ["product-owner", "it-project-manager", "technology-consultant"],
-    otherPaths: ["Marketing", "Operations and supply chain", "Human resources", "Starting your own business"],
+    careerSlugs: ["digital-marketing-specialist", "financial-analyst", "hr-specialist", "supply-chain-analyst", "product-owner", "it-project-manager"],
+    otherPaths: ["Sales and business development", "Management trainee programmes", "Starting your own business", "An MBA after some years of work"],
     schoolSubjects: "Usually no specific subjects. Maths and English help.",
     aiNote: "AI handles more routine office tasks. Leadership, judgement, customer understanding and using AI well are what stand out.",
     suitsDims: ["business", "leadership", "people"],
   },
   {
-    id: "economics", name: "Economics",
+    id: "marketing", group: "management", name: "Marketing",
+    summary: "Understanding customers and helping products and services reach them, through branding, content, digital channels and research.",
+    youStudy: ["Consumer behaviour", "Brand management", "Digital and social media marketing", "Market research and analytics", "Advertising and communication"],
+    careerSlugs: ["digital-marketing-specialist", "product-owner"],
+    otherPaths: ["Brand or product marketing", "Advertising and media agencies", "Market research", "Sales"],
+    schoolSubjects: "Usually no specific subjects. English, maths or business studies help.",
+    aiNote: "AI writes first drafts of content, so marketers who understand people, test ideas and read data stand out.",
+    suitsDims: ["creativity", "business", "people"],
+  },
+  {
+    id: "accounting-finance", group: "management", name: "Accounting and Finance",
+    summary: "How money is recorded, reported, managed and invested, with a path towards professional accounting qualifications.",
+    youStudy: ["Financial and management accounting", "Corporate finance", "Tax and audit", "Financial markets", "Business law"],
+    careerSlugs: ["accountant", "financial-analyst", "data-analyst"],
+    otherPaths: ["Audit and tax firms", "Banking", "Investment and insurance", "Professional accounting qualifications"],
+    schoolSubjects: "Maths is often required. Accounting or economics help.",
+    aiNote: "Software automates bookkeeping, so the value moves to analysis, advice, audit judgement and understanding the rules.",
+    suitsDims: ["analytical", "business", "data"],
+  },
+  {
+    id: "hrm", group: "management", name: "Human Resource Management",
+    summary: "How organisations hire, develop, pay and look after their people, including employment law and workplace psychology.",
+    youStudy: ["Recruitment and selection", "Employment law", "Organisational behaviour", "Training and development", "Pay and performance"],
+    careerSlugs: ["hr-specialist", "it-project-manager"],
+    otherPaths: ["Recruitment agencies", "Learning and development", "Employee relations", "People analytics"],
+    schoolSubjects: "Usually no specific subjects. English and psychology or business help.",
+    aiNote: "AI takes over screening and admin, so fair judgement, sensitive conversations and checking AI tools for bias become the core of the job.",
+    suitsDims: ["people", "leadership", "business"],
+  },
+  {
+    id: "supply-chain", group: "management", name: "Supply Chain and Logistics Management",
+    summary: "How goods and materials move around the world: buying, storing, transporting and planning so things arrive on time and at the right cost.",
+    youStudy: ["Logistics and transport", "Procurement", "Inventory and operations", "Data and forecasting", "International trade"],
+    careerSlugs: ["supply-chain-analyst", "data-analyst"],
+    otherPaths: ["Shipping and ports", "Retail and e-commerce operations", "Manufacturing planning", "Procurement"],
+    schoolSubjects: "Maths helps. Usually no specific subjects are required.",
+    aiNote: "Forecasting and tracking are increasingly automated, so people who handle disruptions, suppliers and process improvement are in a stronger position.",
+    suitsDims: ["analytical", "business", "leadership"],
+  },
+  {
+    id: "hospitality", group: "management", name: "Hospitality and Tourism Management",
+    summary: "Running hotels, restaurants, travel and events, combining service, leadership and business skills. Most programmes include work placements.",
+    youStudy: ["Hotel and restaurant operations", "Tourism and destination management", "Events management", "Revenue and cost control", "Service and leadership"],
+    careerSlugs: ["hospitality-manager", "digital-marketing-specialist"],
+    otherPaths: ["Hotels and resorts", "Airlines and travel companies", "Events and conferences", "Starting a tourism business"],
+    schoolSubjects: "Usually no specific subjects. English and other languages are a real advantage.",
+    aiNote: "Bookings and admin are increasingly automated, so caring for guests and leading teams well remain the heart of the work.",
+    suitsDims: ["people", "leadership", "creativity"],
+  },
+  {
+    id: "international-business", group: "management", name: "International Business",
+    summary: "Business across borders: trade, global markets, cultures and how companies expand internationally. Often includes languages and a semester abroad.",
+    youStudy: ["International trade and markets", "Cross-cultural management", "Global strategy", "International marketing and finance", "A foreign language"],
+    careerSlugs: ["supply-chain-analyst", "digital-marketing-specialist", "technology-consultant"],
+    otherPaths: ["Export and import companies", "Multinational graduate programmes", "International organisations"],
+    schoolSubjects: "Usually no specific subjects. Languages help a lot.",
+    aiNote: "Translation and research tools help, but understanding cultures, building relationships and negotiating stay human.",
+    suitsDims: ["business", "people", "leadership"],
+  },
+  {
+    id: "economics", group: "management", name: "Economics",
     summary: "How people, businesses and governments make decisions about money and resources, with a lot of data analysis.",
     youStudy: ["Micro- and macroeconomics", "Statistics and econometrics", "Policy and development", "Finance", "Research methods"],
-    careerSlugs: ["data-analyst", "technology-consultant"],
+    careerSlugs: ["financial-analyst", "data-analyst", "technology-consultant"],
     otherPaths: ["Banking and finance", "Government and international organisations", "Policy research"],
     schoolSubjects: "Maths is often required or strongly recommended.",
     aiNote: "Economists who can work with data and explain trade-offs remain valued; AI speeds up the number-crunching.",
     suitsDims: ["analytical", "business", "data"],
   },
   {
-    id: "nursing", name: "Nursing and Health Sciences",
+    id: "nursing", group: "other", name: "Nursing and Health Sciences",
     summary: "Caring for patients and working in health systems. Practical training in hospitals is part of the degree.",
     youStudy: ["Anatomy and physiology", "Patient care and clinical skills", "Pharmacology", "Placements in hospitals and clinics", "Health ethics and communication"],
     careerSlugs: [],
@@ -118,7 +179,7 @@ export const BACHELOR_FIELDS: BachelorField[] = [
     suitsDims: ["people"],
   },
   {
-    id: "civil-mechanical", name: "Civil and Mechanical Engineering",
+    id: "civil-mechanical", group: "other", name: "Civil and Mechanical Engineering",
     summary: "Designing buildings, bridges, machines, vehicles and energy systems.",
     youStudy: ["Mechanics and materials", "Design and CAD", "Thermodynamics or structures", "Maths and physics", "Lab and design projects"],
     careerSlugs: [],
@@ -127,6 +188,12 @@ export const BACHELOR_FIELDS: BachelorField[] = [
     aiNote: "AI helps with design and simulation, but engineers stay responsible for safety and decisions on site.",
     suitsDims: ["analytical", "creativity"],
   },
+];
+
+export const FIELD_GROUPS: { id: BachelorField["group"]; label: string }[] = [
+  { id: "tech", label: "Technology and data" },
+  { id: "management", label: "Business and management" },
+  { id: "other", label: "Health and engineering" },
 ];
 
 export interface BachelorCountry {
